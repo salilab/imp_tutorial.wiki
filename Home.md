@@ -15,7 +15,7 @@ To run the tutorial scripts locally, [install IMP](installation).
 This example walks through the four stages of modeling on an example system with chemical crosslinking and electron microscopy data.
 * [Stage 1 - Gathering Data](Stage_1.Data_Gathering)
 * [Stage 2 - Defining System and Restraint Represenation](Stage_2.Representation) 
-* [Stage 3 - Sampling Models](Stage_3-Sampling)
+* [Stage 3 - Sampling Models](Stage_3.Sampling)
 * [Stage 4 - Analysis of Results](Stage_4.Analysis)
 
 
