@@ -14,14 +14,14 @@ RNA Pol II is a eukaryotic complex that catalyzes DNA transcription to create RN
 ## Integrative Modeling RNA Polymerase II using IMP
 Structural modeling using IMP is divided into four stages.  A complete discussion of these is given on the [integrative modeling page](integrative_modeling).  
 
-The first step is to gather the available data we wish to utilize in modeling.
+The first step is to gather the available data we wish to utilize in modeling.  
 [Stage 1 - Data Gathering](Stage_1.Data_Gathering)
 
-The second step is to define representations for the RNA Poly II model and data restraints.  This will define the scoring function used.
+The second step is to define representations for the RNA Poly II model and data restraints.  This will define the scoring function used.  
 [Stage 2 - Representation](Stage_2.Representation)
 
-The third step involves sampling models using the scoring function developed in Stage 2.
+The third step involves sampling models using the scoring function developed in Stage 2.  
 [Stage 3 - Sampling](Stage_3.Sampling)
 
-The final step involves post-processing and analyzing the output models and visualizing the results.
+The final step involves post-processing and analyzing the output models and visualizing the results.  
 [Stage 4 - Analysis](Stage_4.Analysis)
