@@ -1,27 +1,20 @@
-# Welcome to the imp_tutorial wiki!
+# Welcome to the IMP Tutorial!
 
-## First off:
-[Installing the IMP Tutorial](installation)
+The Integrative Modeling Platform was created an is maintained by the [lab of Andrej Sali](www.salilab.org).  It is designed as an engine for creating the best fit structural models to explain on incomplete, noisy and inconsistent data from multiple sources.  It has been successful in using 
 
-[Running the IMP Tutorial](imp_tutorial)
+### Installation
+To run the tutorial scripts locally, [install IMP](installation). 
 
-## Purpose:
-This tutorial is meant to: 
+### Tutorial Modules
+The tutorial consists of four parts:
+* [Integrative Modeling](imp): Describes the theory and general workflow of integrative modeling
 
-1) Familiarize the user with the capabilities of IMP 
+* [The basics of IMP](imp): Introduces through the basic functionality of IMP
 
-2) Provide a model system that can be used as a starting point for analyzing user systems
+* [Modeling RNA Polymerase III](integrative_modeling): An example of IMP utilizing electron microscopy data and chemical cross-links to localize two domains of the RNA Polymerase III complex
 
-## What is IMP?
-IMP is the Integrated Modeling Platform, a code base that is used to create structural model representations and score them according to spatial restraints. IMP has been developed to create spatial restraints from various sources of biophysical data (SAXS, EM, crosslinking, NMR, etc...). IMP is written as a collection of C++ modules that are utilized via python scripts to build models, set up restraints, sample conformations and analyze results.
+* [Analyzing Results](analysis): Convergence estimation, model clustering and subsequent analysis of the structural models. 
 
-A Python Modeling Interface (PMI) that significantly streamlines system building and analysis 
-
-A more detailed look at the theory behind and capabilities of IMP is available [here](here).
-
-For further info, refer to the recent publication of IMP:
-
-[Russel, Daniel, et al. "Putting the pieces together: integrative modeling platform software for structure determination of macromolecular assemblies." PLoS biology 10.1 (2012): e1001244.](http://www.plosbiology.org/article/info%3Adoi%2F10.1371%2Fjournal.pbio.1001244#pbio-1001244-g001) 
 
 
 
