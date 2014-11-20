@@ -10,7 +10,7 @@ To run the tutorial scripts locally, [install IMP](installation).
 * [The basics of IMP](imp): Introduces the functionality of IMP and walks through building and manipulation of simple systems of particles.
 
 ### Example System:  Modeling RNA Polymerase II
-The [RNA Pol II example] walks through the four stages of modeling on an example biological complex with chemical crosslinking and electron microscopy data.
+The [RNA Pol II example](rnapolii_home) walks through the four stages of modeling on an example biological complex with chemical crosslinking and electron microscopy data.
 * [RNA Pol II Homepage](rnapolii_home)
 * [Stage 1 - Gathering Data](Stage_1.Data_Gathering)
 * [Stage 2 - Defining System and Restraint Representation](Stage_2.Representation) 
