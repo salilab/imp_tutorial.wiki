@@ -15,8 +15,12 @@ In this stage, we find all available experimental data that we wish to utilize i
 ### Data for RNA Polymerase II
 The data folder in the rnapolii home directory gives a list of the data included in this example:
 
-**FASTA File**
-Each residue included in modeling must be explicitly defined in the FASTA text file.  Each individual component (chain) is identified by the string in the FASTA header line.  From 1WCM.fasta.txt:
+* Sequence Information (FASTA File)
+* High Resolution Structure (PDB file)
+* Electron Density Maps (.mrc, .txt files)
+
+**FASTA File**  
+Each residue included in modeling must be explicitly defined in the FASTA text file.  Each individual component (chain) is identified by the string in the FASTA header line.  From _1WCM.fasta.txt_:
 
 ```
 >1WCM:A
@@ -29,4 +33,21 @@ MSDLANSEKYYDEDPYGFEDESAPITAEDSWAVISAFFREKGLVSQQLDSFNQFVDYTLQDIICEDSTLILEQLAQHTTE
 SDNISRKYEISFGKIYVTKPMVNESDGVTHALYPQEARLRNLTYSSGLFVDVKKRTYEAIDVPGRELKYELIAEESEDDS  
 ...
 ```
-defines two chains with unique IDs of 1WCM:A and 1WCM:B respectively.
+defines two chains with unique IDs of 1WCM:A and 1WCM:B respectively.  The entire complex is 12 chains and 4582 residues.
+
+**PDB File**  
+High resolution coordinates for all RNA Pol II chains are found in _1WCM.pdb_.  [Picture of 1WCM pdb]
+
+**Chemical Cross-Links**  
+Chemical cross-linking data is located in _polii_xlinks.csv_ [What else to say about this?]
+
+**EM Maps**  
+Electron microscopy maps for individual subunits are located in their respective _.mrc_ and _.txt_ files located in [What else to say about this?  Do we talk about GMM during representation?]
+
+---
+
+With data gathered, we can now proceed to [Stage 2: Representation](Stage_2.Representation)
+
+---
+[RNA Poly II Home](rnapolii)  
+[Tutorial Home](home)
