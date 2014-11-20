@@ -1,57 +1,64 @@
 ## RNA Polymerase II Example:
 ---
 ### Stage 2 - Representation  
-In this stage, the topology of the structural model is determined and the treatment of spatial restraints is set.
+In this stage, the topology of the structural model is determined and the treatment of spatial restraints is set.  This is performed using the script _./modeling/modeling.py_
 
-### Model Topology
 
-** The Topology File**
-The system topology is set via a pipe-delimited topology file. Optional parameters can be left blank:
+### Modeling Script
+
+**Header**  
+The header section defines the most common variables that the user would be interested in manipulating
+
 ```
-|directories|
-|pdb_dir|./|
-|fasta_dir|./|
-|gmm_dir|./|
-
-|topology_dictionary|
-|component_name|domain_name|fasta_fn|fasta_id|pdb_fn|chain|residue_range|pdb_offset|bead_size|em_residues_per_gaussian|
-|Rpb1 |Rpb1_1|1WCM_new.fasta.txt|1WCM:A|1WCM_map_fitted.pdb|A|1,1140   |0|5|0 |
-|Rpb1 |Rpb1_2|1WCM_new.fasta.txt|1WCM:A|1WCM_map_fitted.pdb|A|1141,1274|0|5|0 |
-|Rpb1 |Rpb1_3|1WCM_new.fasta.txt|1WCM:A|1WCM_map_fitted.pdb|A|1275,-1  |0|5|0 |
-|Rpb2 |Rpb2_1|1WCM_new.fasta.txt|1WCM:B|1WCM_map_fitted.pdb|B|1,1102   |0|5|0 |
-|Rpb2 |Rpb2_2|1WCM_new.fasta.txt|1WCM:B|1WCM_map_fitted.pdb|B|1103,-1  |0|5|0 |
-|Rpb3 |Rpb3  |1WCM_new.fasta.txt|1WCM:C|1WCM_map_fitted.pdb|C|all      |0|5|0 |
-|Rpb4 |Rpb4  |1WCM_new.fasta.txt|1WCM:D|1WCM_map_fitted.pdb|D|all      |0|5|40|
-|Rpb5 |Rpb5  |1WCM_new.fasta.txt|1WCM:E|1WCM_map_fitted.pdb|E|all      |0|5|0 |
-|Rpb6 |Rpb6  |1WCM_new.fasta.txt|1WCM:F|1WCM_map_fitted.pdb|F|all      |0|5|0 |
-|Rpb7 |Rpb7  |1WCM_new.fasta.txt|1WCM:G|1WCM_map_fitted.pdb|G|all      |0|5|40|
-|Rpb8 |Rpb8  |1WCM_new.fasta.txt|1WCM:H|1WCM_map_fitted.pdb|H|all      |0|5|0 |
-|Rpb9 |Rpb9  |1WCM_new.fasta.txt|1WCM:I|1WCM_map_fitted.pdb|I|all      |0|5|0 |
-|Rpb10|Rpb10 |1WCM_new.fasta.txt|1WCM:J|1WCM_map_fitted.pdb|J|all      |0|5|0 |
-|Rpb11|Rpb11 |1WCM_new.fasta.txt|1WCM:K|1WCM_map_fitted.pdb|K|all      |0|5|0 |
-|Rpb12|Rpb12 |1WCM_new.fasta.txt|1WCM:L|1WCM_map_fitted.pdb|L|all      |0|5|0 |
+#---------------------------
+# Set up Input Files
+#---------------------------
+datadirectory = "../data/"
+topology_file = datadirectory+"topology.txt"
+target_gmm_file = datadirectory+'emd_1883.map.mrc.gmm.50.txt'
 ```
-* directories: Lists paths relative to the topology file where 
-* component_name: Name of the component (chain).  Serves as the parent hierarchy for this structure.
-* domain_name: Allows subdivision of chains into individual domains. See note below *
-* fasta_fn: Name of fasta file containing this component
-* fasta_id: String found in fasta sequence header line 
-* pdb_fn: Name of pdb file with coordinates (if available)
-* chain: chain ID of this domain in the pdb file
-* residue_range: Comma delimited pair defining range. -1 = last residue. all = [1,-1]
-* pdb_offset: Offset to sync PDB residue numbering with fasta numbering.
-* bead_size: the size (in residues) of beads used to model areas not covered by PDB coordinates
-* em_residues: The number of gaussians used to model the electron density of this domain.  Set to zero if no EM fitting will be done.
-
-\* **Note on Domain Selection** 
-A model consists of a number of individual units, referred to as domains.  Each domain can be an individual chain, or a subset of a chain and these domains are used to set rigid body movers.  A chain may be separated into multiple domains if the user wishes different sections to move independently, and/or analyze the portions separately.
+The first section defines where input files are located.  The [_topology_file_](topology_file) defines how the system components are structurally represented. _target_gmm_file_ stores the EM map data, which has already been converted into a Gaussian mixture model.
 
 
+```
+#--------------------------
+# Set MC Sampling Parameters
+#--------------------------
+num_frames = 20000
+num_mc_steps = 10
+```
+MC sampling parameters define the number of frames (model structures) which will be outputted during sampling. _num_mc_steps_ defines the number of Monte Carlo steps between outputted frames.  This setup would then encompass 200000 MC steps in total. 
+
+```
+#--------------------------
+# Create movers
+#--------------------------
+rbmaxtrans = 2.00
+fbmaxtrans = 3.00
+rbmaxrot = 0.04
+rigid_bodies = [["Rpb4"],
+                ["Rpb7"]]
+super_rigid_bodies = [["Rpb4","Rpb7"]]
+chain_of_super_rigid_bodies = [["Rpb4"],
+                               ["Rpb7"]]
+```
+The movers section defines movement parameters and hierarchies of movers.  _rbtrans_ and _fbtrans_ set the maximum translation (in angstroms) allowed per MC step. _rbmaxrot_ is the maximum rotation for rigid bodies in radians?  
+_rigid_bodies_ is a python list defining the components that will be moved as rigid bodies.  Components must be identified by the _domain_name_
+_super_rigid_bodies_ defines sets of rigid bodies that will move together in a subsequent super rigid body step.
+_chain_of_super_rigid_bodies_ sets the connectivity of the rigid bodies? (/\/\/\ But this example has a list of two rigid bodies? /\/\/\)
+
+---
+
+Go line by line through rest of file?
+
+
+
+**Modeling Script: Header** 
 
 
 ---
 
-Completion of these steps fixes the energy function.  The next step is [Stage 3: Sampling](Stage_3.Sampling)
+Completion of these steps sets the energy function.  The next step is [Stage 3: Sampling](Stage_3.Sampling)
 
 ---
 [RNA Poly II Home](rnapolii)  
