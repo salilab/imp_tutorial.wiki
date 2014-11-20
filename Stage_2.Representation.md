@@ -49,11 +49,7 @@ _chain_of_super_rigid_bodies_ sets the connectivity of the rigid bodies? (/\/\/\
 
 ---
 
-Go line by line through rest of file?
-
-
-
-**Modeling Script: Header** 
+Go line by line through rest of file?  
 
 
 ---
