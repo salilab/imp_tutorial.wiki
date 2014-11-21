@@ -31,15 +31,17 @@ Input Parameters are:
 * _outputobjects_ contains a list of structural objects and restraints that will be included in output.
 * Temperature parameters **Would these need to change based on system setup?  Do we just guess temperatures?**
 
+
+To begin sampling:
+
 ```python
 mc1.execute_macro()
 ```
-
-This command begins sampling
-
 ---
 
 ### Sampling Output
+
+Sampling will output the following files/folders
 
 ---
 
