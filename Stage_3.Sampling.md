@@ -4,7 +4,7 @@
 
 With the system representation built and data restraints entered, the system is now ready to sample configurations.  We set up a replica exchange object, _mc1_:
 
-```
+```python
 mc1=IMP.pmi.macros.ReplicaExchange0(m,
                                     representation,
                                     monte_carlo_sample_objects=sampleobjects,
@@ -24,12 +24,24 @@ mc1=IMP.pmi.macros.ReplicaExchange0(m,
                                     do_clean_first=True,
                                     global_output_directory="output")
 ```
-Inputted are:
+Input Parameters are:
 * The IMP model _m_
 * The system representation _representation_
 * _sampleobjects_ contains a list of structural components (generally _representation_) and restraints with ambiguous parameters which will be sampled
 * _outputobjects_ contains a list of structural objects and restraints that will be included in output.
-
-
+* Temperature parameters **Would these need to change based on system setup?  Do we just guess temperatures?**
+```
 mc1.execute_macro()
 ```
+This command begins sampling
+---
+
+### Sampling Output
+
+---
+
+Analysis of the sampled models is described in [Stage 4: Analysis](Stage_4.Analysis)
+
+---
+[RNA Poly II Home](rnapolii)  
+[Tutorial Home](home)
