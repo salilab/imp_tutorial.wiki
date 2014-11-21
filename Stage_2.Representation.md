@@ -9,7 +9,7 @@ In this stage, the topology of the structural model is determined and the treatm
 **Header**  
 The header section defines the most common variables that the user would be interested in manipulating
 
-```
+```python
 #---------------------------
 # Set up Input Files
 #---------------------------
@@ -20,7 +20,7 @@ target_gmm_file = datadirectory+'emd_1883.map.mrc.gmm.50.txt'
 The first section defines where input files are located.  The [_topology_file_](topology_file) defines how the system components are structurally represented. _target_gmm_file_ stores the EM map data, which has already been converted into a Gaussian mixture model.
 
 
-```
+```python
 #--------------------------
 # Set MC Sampling Parameters
 #--------------------------
@@ -29,7 +29,7 @@ num_mc_steps = 10
 ```
 MC sampling parameters define the number of frames (model structures) which will be outputted during sampling. _num_mc_steps_ defines the number of Monte Carlo steps between outputted frames.  This setup would then encompass 200000 MC steps in total. 
 
-```
+```python
 #--------------------------
 # Create movers
 #--------------------------
