@@ -38,11 +38,23 @@ defines two chains with unique IDs of 1WCM:A and 1WCM:B respectively.  The entir
 **PDB File**  
 High resolution coordinates for all RNA Pol II chains are found in _1WCM.pdb_.  [Picture of 1WCM pdb]
 
+**GMM Density Models**
+Used for fitting to EM data, [gaussian mixture models](gmm) have been created for individual subunits and are located in their respective _.mrc_ and _.txt_ files. These contain the weight, center, and covariance matrix of each gaussian used to approximate that subunits' density.  
+
 **Chemical Cross-Links**  
-Chemical cross-linking data is located in _polii_xlinks.csv_ [What else to say about this?]
+Chemical cross-linking data is located in _polii_xlinks.csv_ and _polii_juri.csv_.  These files are four columns, containing the protein and residue number for each of the two linker residues.
+
+```
+prot1,res1,prot2,res2
+Rpb1,34,Rpb1,49
+Rpb1,101,Rpb1,143
+Rpb1,101,Rpb1,176
+```
+The length of the cross link, 21 angstroms, is hard-coded into the modeling script.
+
 
 **EM Maps**  
-Electron microscopy maps for individual subunits are located in their respective _.mrc_ and _.txt_ files located in [What else to say about this?  Do we talk about GMM during representation?]
+The raw EM map is stored in _emd_1883.map.mrc_.  It has been previously converted to a [gaussian mixture model](gmm) for faster sampling.  The weight, center, and covariance matrix of each gaussian used to approximate the original EM density. 
 
 ---
 
