@@ -30,10 +30,13 @@ Input Parameters are:
 * _sampleobjects_ contains a list of structural components (generally _representation_) and restraints with ambiguous parameters which will be sampled
 * _outputobjects_ contains a list of structural objects and restraints that will be included in output.
 * Temperature parameters **Would these need to change based on system setup?  Do we just guess temperatures?**
-```
+
+```python
 mc1.execute_macro()
 ```
+
 This command begins sampling
+
 ---
 
 ### Sampling Output
