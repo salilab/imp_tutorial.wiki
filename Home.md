@@ -6,7 +6,7 @@ The Integrative Modeling Platform was created an is maintained by the [lab of An
 To run the tutorial scripts locally, [install IMP](installation). 
 
 ### IMP Basics
-* [Integrative Modeling](integrative_modeling): Describes the theory and general workflow of integrative modeling  
+* [Integrative Modeling](http://integrativemodeling.org/nightly/doc/html/introduction.html): Describes the theory and general workflow of integrative modeling  
 * [The basics of IMP](imp): Introduces the functionality of IMP and walks through building and manipulation of simple systems of particles.
 
 ### Example System:  Modeling RNA Polymerase II
