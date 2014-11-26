@@ -36,7 +36,9 @@ SDNISRKYEISFGKIYVTKPMVNESDGVTHALYPQEARLRNLTYSSGLFVDVKKRTYEAIDVPGRELKYELIAEESEDDS
 defines two chains with unique IDs of 1WCM:A and 1WCM:B respectively.  The entire complex is 12 chains and 4582 residues.
 
 **PDB File**  
-High resolution coordinates for all RNA Pol II chains are found in _1WCM.pdb_.  [Picture of 1WCM pdb]
+High resolution coordinates for all RNA Pol II chains are found in _1WCM.pdb_. 
+
+![PDB 1WCM](https://github.com/salilab/imp_tutorial/wiki/images/1wcm_core_1png)
 
 **GMM Density Models**
 Used for fitting to EM data, [gaussian mixture models](gmm) have been created for individual subunits and are located in their respective _.mrc_ and _.txt_ files. These contain the weight, center, and covariance matrix of each gaussian used to approximate that subunits' density.  
