@@ -4,8 +4,7 @@ In the analysis stage we cluster (group by similarity) the sampled models to det
 
 In the analysis stage we cluster (group by similarity) the good-scoring models generated during sampling. 
 
-
-1. clustering.py
+# clustering.py
 This script calls the AnalysisReplicaExchange0 macro, which finds top-scoring models, extracts coordinates, runs k-means clustering, and does basic cluster analysis including creating localization densities for each subunit. The script generates a directory containing as many subdirectories as the number of clusters queried. Each subdir contains an RMF and a PDB for each structure extracted, a stat file, and the localization densities.
 
 We can choose the number of clusters, the subunits we want to use to calculate the RMSD, and the number of good-scoring solutions to include. These options are at the top of the script: 
