@@ -16,8 +16,10 @@ In this stage, we find all available experimental data that we wish to utilize i
 The data folder in the rnapolii home directory gives a list of the data included in this example:
 
 * Sequence Information (FASTA File)
-* High Resolution Structure (PDB file)
 * Electron Density Maps (.mrc, .txt files)
+* High Resolution Structure (PDB file)
+* Lysine Cross Links
+
 
 **FASTA File**  
 Each residue included in modeling must be explicitly defined in the FASTA text file.  Each individual component (chain) is identified by the string in the FASTA header line.  From _1WCM.fasta.txt_:
@@ -35,13 +37,15 @@ SDNISRKYEISFGKIYVTKPMVNESDGVTHALYPQEARLRNLTYSSGLFVDVKKRTYEAIDVPGRELKYELIAEESEDDS
 ```
 defines two chains with unique IDs of 1WCM:A and 1WCM:B respectively.  The entire complex is 12 chains and 4582 residues.
 
+**Electron Density Map**  
+An electron density map of the entire RNA Poly II complex [where is this from?..external link].  The raw data file for this is stored in _emd_1883.map.mrc_.  
+[[images/em_raw.png|width=300px]]  
+_Electron Microscopy Density for RNA Polymerase II_
+
 **PDB File**  
-High resolution coordinates for all RNA Pol II chains are found in _1WCM.pdb_. 
-
-![PDB 1WCM](https://github.com/salilab/imp_tutorial/wiki/images/1wcm_core_1png)
-
-**GMM Density Models**
-Used for fitting to EM data, [gaussian mixture models](gmm) have been created for individual subunits and are located in their respective _.mrc_ and _.txt_ files. These contain the weight, center, and covariance matrix of each gaussian used to approximate that subunits' density.  
+High resolution coordinates for all 12 chains of RNA Pol II are found in _1WCM.pdb_.  
+[[images/all_1wc4.png|width=300px|align=right]]  
+_Coordinates from PDBID [1WCM](http://www.rcsb.org/pdb/explore.do?structureId=1wcm)_
 
 **Chemical Cross-Links**  
 Chemical cross-linking data is located in _polii_xlinks.csv_ and _polii_juri.csv_.  These files are four columns, containing the protein and residue number for each of the two linker residues.
@@ -52,11 +56,7 @@ Rpb1,34,Rpb1,49
 Rpb1,101,Rpb1,143
 Rpb1,101,Rpb1,176
 ```
-The length of the cross link, 21 angstroms, is hard-coded into the modeling script.
-
-
-**EM Maps**  
-The raw EM map is stored in _emd_1883.map.mrc_.  It has been previously converted to a [gaussian mixture model](gmm) for faster sampling.  The weight, center, and covariance matrix of each gaussian used to approximate the original EM density. 
+The length of the cross link, 21 angstroms, is hard-coded into the modeling script.  
 
 ---
 
