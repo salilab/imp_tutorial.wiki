@@ -45,5 +45,11 @@ _./data/topology.txt_
 * **bead_size**: the size (in residues) of beads used to model areas not covered by PDB coordinates
 * **em_residues**: The number of gaussians used to model the electron density of this domain.  Set to zero if no EM fitting will be done.
 
+---
+
 \* **Note on Domain Selection** 
 A model consists of a number of individual units, referred to as domains.  Each domain can be an individual chain, or a subset of a chain and these domains are used to set rigid body movers.  A chain may be separated into multiple domains if the user wishes different sections to move independently, and/or analyze the portions separately.  
+
+===
+Back to [Stage 2: Representation](Stage_2.Representation)  
+Start of [RNA Polymerase II example](rnapolii)
