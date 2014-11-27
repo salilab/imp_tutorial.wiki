@@ -1,9 +1,6 @@
 ### Introduction
 In the analysis stage we cluster (group by similarity) the sampled models to determine high-probability configurations. Comparing clusters may indicate that there are multiple acceptable configurations given the data. We can also determine sampling exhaustiveness by dividing the models into multiple sets and perform clustering on each set separately, and comparing the clusters. We then perform post-clustering analysis, determining the within-group precision and between-group similarity. Finally, we have provided a script to evaluate the accuracy of a model against a native configuration.
 
-
-In the analysis stage we cluster (group by similarity) the good-scoring models generated during sampling. 
-
 ### Clustering top models (clustering.py)
 This script calls the AnalysisReplicaExchange0 macro, which finds top-scoring models, extracts coordinates, runs k-means clustering, and does basic cluster analysis including creating localization densities for each subunit. The script generates a directory containing as many subdirectories as the number of clusters queried. Each subdir contains an RMF and a PDB for each structure extracted, a stat file, and the localization densities.
 
@@ -14,12 +11,10 @@ num_clusters = 1                      # how many clusters to create
 num_top_models = 5                    # total number of best models to analyze
 merge_directories = ["../modeling/"]  # directories to analyze
 prefiltervalue = 2900.0               # prefilter by score
-
 ```
 If we perform sampling multiple times separately, they can all be analyzed at the same time by appending to “merge_directories.” The prefiltervalue removes all models scoring below this value (meaning, they aren’t clustered) which can be helpful to reduce the problem size. 
 
-
-Here we create the Analysis macro and pass it basic information (it will search for stat files):
+Create the Analysis macro and pass it basic information (it will search for stat files):
 ```python
 model=IMP.Model()
 mc=IMP.pmi.macros.AnalysisReplicaExchange0(model,
