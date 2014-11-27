@@ -1,9 +1,22 @@
 ## RNA Polymerase II Example:
 ---
 ### Stage 2 - Representation 
-In this stage, the topology of the structural model is determined and the treatment of spatial restraints is set.  This is performed using the script _./modeling/modeling.py_ and uses the [topology file](topology_file), _topology.txt_, to define the system components and their representation parameters.
+In this stage, the topology of the structural model is determined and the treatment of spatial restraints is defined.  This is performed using the script _./modeling/modeling.py_ and uses the [topology file](topology_file), _topology.txt_, to define the system components and their representation parameters.
 
-### Set up Model Representation
+
+
+
+**Electron Density as Gaussian Mixture Models**  
+[Gaussian mixture models](gmm) (GMMs) are used to greatly speed up scoring by approximating the electron density of individual subunits and experimental EM maps.  A GMM has been created for the experimental density map, and is stored in _emd_1883.map.mrc.gmm_50.mrc_.  The weight, center, and covariance matrix of each gaussian used to approximate the original EM density can be seen in the corresponding _.txt_ file.  
+[[images/em_raw.png|width=250px]]  [[images/em_gmm_50.png|width=250px]]  
+_EM raw data (left) and represented as a 50 gaussian mixture model (right)_
+
+All subunits that will be scored using the EM density must be approximated as GMMs. This can be done automatically in the [topology file](topology_file). The tutorial has already created these for Rpb4 and Rpb7 and are located in their respective _.mrc_ and _.txt_ files. 
+
+
+### Setting up Model Representation in IMP
+
+The script _./modeling/modeling.py_ sets up the above representation (and also performs [sampling](Stage_3.Sampling))
 
 **Header**  
 The header section defines the files used in model building and restraint generation.
