@@ -32,14 +32,13 @@ feature_list=["ISDCrossLinkMS_Distance_intrarb",
               "ISDCrossLinkMS_Sigma"]
 ```
 
-Specify what subunits (or groups or fractions of subunits) we want to create density localization maps for.
-Density_names is a dictionary, where the keys are convenient names like “med17-CTD” and the values are a list of selections. The selection items can eiter be a domain name like “med17” or a list like (200,300,”med17”) which means residues 200-300 of component med17. This enables the user to combine multiple selections for a single density calculation.
+Now we specify the subunits (or groups or fractions of subunits) for which we want to create density localization maps. Density_names is a dictionary, where the keys are convenient names like “med17-CTD” and the values are a list of selections. The selection items can eiter be a domain name like “med17” or a list like (200,300,”med17”) which means residues 200-300 of component med17. This enables the user to combine multiple selections for a single density calculation.
 ```python
 density_names = {"Rpb4":("Rpb4"),
                  "Rpb7":("Rpb7")}
 ```
 
-Specify the components used in calculating the RMSD between models. All selections here are used together for a single RMSD calculation between two models. The format is the same as density_names. One use case is when only a subset of the system is actually being sampled (with the rest kept static). Note that unless you provide something to align_names (see below), no alignment is done before calculating RMSD.
+Next, we specify the components used in calculating the RMSD between models. All selections here are used together for a single RMSD calculation between two models. The format is the same as density_names. One use case is when only a subset of the system is actually being sampled (with the rest kept static). Note that unless you provide something to align_names (see below), no alignment is done before calculating RMSD.
 ```python
 rmsd_names = {"Rpb4":"Rpb4",
               "Rpb7":"Rpb7"}
@@ -67,4 +66,5 @@ mc.clustering(prefiltervalue=prefiltervalue,                   # prefilter the m
               voxel_size=3.0,                                  # voxel size of the mrc files
               density_custom_ranges=density_names)             # setup the list of densities to be calculated
 ```
+## Cluster analysis (precision_rmsf.py)
 
