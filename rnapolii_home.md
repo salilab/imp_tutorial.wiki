@@ -12,7 +12,9 @@ RNA Pol II is a eukaryotic complex that catalyzes DNA transcription to create RN
 
 
 ## Integrative Modeling RNA Polymerase II using IMP
-Structural modeling using IMP is divided into four stages.  A complete discussion of these is given on the [integrative modeling page](integrative_modeling).  
+Structural modeling using IMP is divided into four stages.  A complete discussion of these is given on the [integrative modeling page](integrative_modeling).  This example will use data from electron microscopy and chemical crosslinking to localize two subunits of RNA Polymerase II (Rpb4, Rpb7) to a static core of ten subunits.
+
+[[images/integrative.png|width=600px]] 
 
 [**Stage 1 - Data Gathering**](Stage_1.Data_Gathering): Collect biophysical data that can be used as structural restraints
 
