@@ -69,8 +69,8 @@ Sampling will output the following files/folders
 
 ---
 
-Analysis of the sampled models is described in [Stage 4: Analysis](Stage_4.Analysis)
+Analysis of the sampled models is described in [[Stage 4: Analysis|Stage 4: Analysis Part 1]]
 
 ---
-[RNA Poly II Home](rnapolii)  
+[RNA Poly II Home](rnapolii_home)  
 [Tutorial Home](home)
