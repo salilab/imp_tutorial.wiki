@@ -87,6 +87,8 @@ bm.scale_bead_radii(40,0.8)
 ```
 The first line randomize the initial configuration to remove any bias from the initial starting configuration read from input pubs. Since each subunit is composed of rigid bodies (i.e., beads constrained in a structure) and flexible beads, the configuration of the system is initialized by placing each rigid body and each bead randomly in a box with a side of 50 Angstrom, and far from each other enough to prevent any steric clash. The Rigid bodies are also randomly rotated.  
 
+The second line is used to scale the excluded volume of large coarse grained beads. In some cases, coarse graining based on the number of residues is not doing a good job in capturing the excluded volume radius of a domain. This function helps to customize the coarse graining by scaling the initial values.
+
 **Define degrees of freedom**
 ```python
 # Add default mover parameters to simulation
