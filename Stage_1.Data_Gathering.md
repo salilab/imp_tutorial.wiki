@@ -43,9 +43,9 @@ The electron density map of the entire RNA Poly II complex is at 20.9 Angstrom r
 _Electron microscopy density map for yeast RNA Polymerase II_
 
 **Electron Density as Gaussian Mixture Models**  
-[Gaussian mixture models](gmm) (GMMs) are used to greatly speed up scoring by approximating the electron density of individual subunits and experimental EM maps.  A GMM has been created for the experimental density map, and is stored in _emd_1883.map.mrc.gmm.50.mrc_.  The weight, center, and covariance matrix of each gaussian used to approximate the original EM density can be seen in the corresponding _.txt_ file.  
+[Gaussian mixture models](gmm) (GMMs) are used to greatly speed up scoring by approximating the electron density of individual subunits and experimental EM maps.  A GMM has been created for the experimental density map, and is stored in _emd_1883.map.mrc.gmm.50.mrc_.  The weight, center, and covariance matrix of each Gaussian used to approximate the original EM density can be seen in the corresponding _.txt_ file.  
 [[images/em_raw.png|width=250px]]  [[images/em_gmm_50.png|width=250px]]  
-_EM raw data (left) and represented as a 50 gaussian mixture model (right)_
+_EM raw data (left) and represented as a 50 Gaussian mixture model (right)_
 
 
 **PDB File**  
