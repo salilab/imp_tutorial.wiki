@@ -178,7 +178,7 @@ xl1.set_psi_is_sampled(True)
 psi=xl1.get_psi(1.0)[0]        
 psi.set_scale(0.05)
 ```
-Here is where the Bayesian component is defined.  The uncertainty parameter, psi, will be sampled by the system.
+Here is where the Bayesian component is defined.  The uncertainty parameter, `psi`, will be sampled by the system.
 
 ```python
 # Since we are sampling psi, crosslink restraint must be added to sampleobjects
