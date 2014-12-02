@@ -4,12 +4,6 @@
 
 In this stage, we will initially define a representation of the system. Afterwards, we will convert the data into spatial restraints.  This is performed using the script _./modeling/modeling.py_ and uses the [topology file](topology_file), _topology.txt_, to define the system components and their representation parameters.
 
-
-
-
-
-
-
 ### Setting up Model Representation in IMP
 
 **Representation** 
@@ -24,7 +18,7 @@ _Multi-scale representation of Rpb1 subunit of RNA Pol II_
 
 
 
-All subunits that will be scored using the EM density must be approximated as GMMs. This can be done automatically in the [topology file](topology_file). The tutorial has already created these for Rpb4 and Rpb7 and are located in their respective _.mrc_ and _.txt_ files. 
+The GMM of a subunit is the set of all 3D gaussian used to represent it, it it will be used to calculate the EM score. The calculation of the GMM of a subunit can be done automatically in the [topology file](topology_file). The tutorial has already created these for Rpb4 and Rpb7 and are located in their respective _.mrc_ and _.txt_ files. 
 
 **Dissecting the script**
 The script _./modeling/modeling.py_ sets up the representation of the system and the restraint. Subsequently performs [sampling](Stage_3.Sampling))
