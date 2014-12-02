@@ -1,11 +1,12 @@
 # Welcome to the IMP Tutorial!
 
-The Integrative Modeling Platform was created an is maintained by the [lab of Andrej Sali](www.salilab.org).  It is designed as an engine for creating the best fit structural models to explain on incomplete, noisy and inconsistent data from multiple sources.  It has been successful in using 
+The Integrative Modeling Platform was created an is maintained by the [lab of Andrej Sali](www.salilab.org).  It is designed as an engine for creating the best fit structural models to explain on sparse, noisy, and noisy data from multiple sources and heterogeneous samples.  It has been successful in determining the structures of macromolecular complexes such as the Nuclear Pore Complex, the Spindle Pole Body, the Proteasome, the eukaryotic Initiation Factor 3, and other.
 
 ## Installation
 To run the tutorial scripts locally, [install IMP](installation). 
 
 ### IMP Basics
+IMP basic functionalities can be considered as a "modeling language", consisting of primitives (Particles), restraints, constraints, decorators, samplers, movers, and input/output interfaces. This low level language enables the developer to build his own scripts, biological applications and modeling software.
 * [Integrative Modeling](http://integrativemodeling.org/nightly/doc/html/introduction.html): Describes the theory and general workflow of integrative modeling  
 * [The basics of IMP](imp): Introduces the functionality of IMP and walks through building and manipulation of simple systems of particles.
 
@@ -20,7 +21,6 @@ The [RNA Pol II example](rnapolii_home) walks through the four stages of integra
 * [Stage 2 - Defining System and Restraint Representation](Stage_2.Representation)
 * [Stage 3 - Sampling Models](Stage_3.Sampling)
 * [Stage 4 - Analysis of Results](Stage_4.Analysis)
-
 
 
 
