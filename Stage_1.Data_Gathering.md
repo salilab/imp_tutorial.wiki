@@ -54,7 +54,7 @@ High resolution coordinates for all 12 chains of RNA Pol II are found in _1WCM.p
 _Coordinates from PDBID [1WCM](http://www.rcsb.org/pdb/explore.do?structureId=1wcm)_
 
 **Chemical Cross-Links**  
-All chemical cross-linking data is located in _polii_xlinks.csv_ and _polii_juri.csv_.  These files are four columns, containing the protein and residue number for each of the two linker residues.
+All chemical cross-linking data is located in _polii_xlinks.csv_ and _polii_juri.csv_.  These files contain multiple comma-separated columns; four of these specify the protein and residue number for each of the two linker residues.
 
 ```
 prot1,res1,prot2,res2
