@@ -1,6 +1,6 @@
-## Integrative Modeling of RNA Polymerase II - an IMP Example
+## Integrative Structure Modeling of RNA Polymerase II complex - an IMP Example
 
-This example utilizes real chemical cross-linking and electron microscopy data to find the most probable location of two domains of RNA Polymerase II. To work through the example on your own system, follow the [download and installation instructions](installation).
+This example utilizes chemical cross-linking coupled with mass spectrometry and electron microscopy (EM) data to determine the localization of two subunits of RNA Polymerase II. We will try to reconstruct the stalk of complex, comprising of subunits Rpb4 and Rpb7, hypothesizing that we know already the structure of the remaining 10-subunit complex. The example can be easily generalized to any other group of subunits. To work through the example on your own system, follow the [download and installation instructions](installation).
 
 The example home directory is:
 
