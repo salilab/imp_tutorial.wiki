@@ -14,7 +14,7 @@ IMP basic functionalities can be considered as a "modeling language", consisting
 
 [[images/integrative.png|width=600px]] 
 
-The [RNA Pol II example](rnapolii_home) walks through the four stages of integrative modeling on an example biological complex with atomic resolution structures, chemical crosslinking data and an electron microscopy map.
+The [RNA Pol II example](rnapolii_home) walks through the four stages of integrative modeling on an example biological complex with atomic resolution structures, chemical crosslinking data and an electron microscopy density map.
 
 * [RNA Pol II Homepage](rnapolii_home)
 * [Stage 1 - Gathering Data](Stage_1.Data_Gathering)
