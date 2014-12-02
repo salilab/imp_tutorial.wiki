@@ -1,10 +1,6 @@
 ## Integrative Structure Modeling of RNA Polymerase II complex - an IMP Example
 
-This example utilizes chemical cross-linking coupled with mass spectrometry, negative-stain electron microscopy (EM), and x-ray crystallography data to determine the localization of two subunits of RNA Polymerase II. We will try to reconstruct the stalk of the complex, comprising of subunits Rpb4 and Rpb7, hypothesizing that we know already the structure of the remaining 10-subunit complex. The example can be easily generalized to any other set of subunits. To work through the example on your own system, follow the [download and installation instructions](installation).
-
-The example home directory is:
-
->IMP_HOME/modules/imp_tutorial/rnapolii
+This example utilizes chemical cross-linking coupled with mass spectrometry, negative-stain electron microscopy (EM), and x-ray crystallography data to determine the localization of two subunits of RNA Polymerase II. We will try to reconstruct the stalk of the complex, comprising of subunits Rpb4 and Rpb7, hypothesizing that we know already the structure of the remaining 10-subunit complex. The example can be easily generalized to any other set of subunits. To work through the example on your own system, first [download IMP and its dependencies](installation) and then download the input files, either by [cloning the github repository](https://github.com/salilab/imp_tutorial/) or by [downloading the zip file](https://github.com/salilab/imp_tutorial/archive/master.zip).
 
 ## Background of RNA Polymerase II
 
