@@ -69,5 +69,5 @@ The length of the DSS/BS3 cross-linker reagent, 21 angstroms, will be specified 
 With data gathered, we can now proceed to [Stage 2: Representation of subunits and translation of the data into spatial restraints](Stage_2.Representation)
 
 ---
-[RNA Poly II Home](rnapolii)  
+[RNA Poly II Home](rnapolii_home)  
 [Tutorial Home](home)
