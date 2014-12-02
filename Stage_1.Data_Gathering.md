@@ -1,7 +1,7 @@
 ## RNA Polymerase II Example:
 ---
 ### Stage 1 - Gathering of data
-In this stage, we find all available experimental data that we wish to utilize in structural modeling.  In theory, any method that provides information about absolute or relative structural information can be used.  A non-exhaustive list of data currently supported in IMP are listed below.
+In this stage, we find all available experimental data that we wish to utilize in structural modeling.  In theory, any method that provides information about absolute or relative structural information can be used.  A non-exhaustive list of data types currently supported in IMP is:
 
 * [Solution X-ray Scattering (SAXS)](http://integrativemodeling.org/nightly/doc/html/namespaceIMP_1_1saxs.html)
 * [Cysteine cross-linking](Cross-linking)
