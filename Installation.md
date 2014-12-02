@@ -16,12 +16,6 @@ The new user should use the latest stable version.  The following link contains 
 
 [Download latest stable release of IMP](http://integrativemodeling.org/download.html)
 
-### Source code nightly build
-
-If you are daring, you can download the nightly build.  IMP is hosted on github and requires git to access.
- 
-[IMP nightly build installation instructions](http://salilab.org/imp/nightly/doc/html/installation.html)
-
 ========================
 
 [back to IMP tutorial](home)
