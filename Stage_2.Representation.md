@@ -2,7 +2,7 @@
 ---
 ### Stage 2 - Representation of subunits and translation of the data into spatial restraints
 
-In this stage, we will initially define a representation of the system. Afterwards, we will convert the data into spatial restraints.  This is performed using the script _./modeling/modeling.py_ and uses the [topology file](topology_file), _topology.txt_, to define the system components and their representation parameters.
+In this stage, we will initially define a representation of the system. Afterwards, we will convert the data into spatial restraints.  This is performed using the script _rnapolii/modeling/modeling.py_ and uses the [topology file](topology_file), _topology.txt_, to define the system components and their representation parameters.
 
 ### Setting up Model Representation in IMP
 
@@ -11,14 +11,14 @@ Very generally, the *representation* of a system is defined by all the variables
 
 Our RNA Pol II representation employs *spherical beads* of varying sizes and *3D Gaussians*, which coarsen domains of the complex using several resolution scales simultaneously. The *spatial restraints* will be applied to individual resolution scales as appropriate. 
 
-Beads and Gaussians of a given domain are arranged into either a rigid-body or a flexible string, based on the crystallographic structures. In a *rigid-body*, all the beads and the Gaussians of a given domain have their relative distances constrained during configurational sampling, while in a *flexible string* the beads and the Gaussians are restrained by the sequence connectivity. 
+Beads and Gaussians of a given domain are arranged into either a rigid body or a flexible string, based on the crystallographic structures. In a *rigid body*, all the beads and the Gaussians of a given domain have their relative distances constrained during configurational sampling, while in a *flexible string* the beads and the Gaussians are restrained by the sequence connectivity. 
 
 [[images/Multi-scale_representation.png]]
 _Multi-scale representation of Rpb1 subunit of RNA Pol II_
 
 
 
-The GMM of a subunit is the set of all 3D gaussian used to represent it, it it will be used to calculate the EM score. The calculation of the GMM of a subunit can be done automatically in the [topology file](topology_file). The tutorial has already created these for Rpb4 and Rpb7 and are located in their respective _.mrc_ and _.txt_ files. 
+The GMM of a subunit is the set of all 3D Gaussians used to represent it; it will be used to calculate the EM score. The calculation of the GMM of a subunit can be done automatically in the [topology file](topology_file). For the purposes of this tutorial, we already created these for Rpb4 and Rpb7 and placed them in the `rnapolii/data` directory in their respective _.mrc_ and _.txt_ files. 
 
 **Dissecting the script**
 The script _./modeling/modeling.py_ sets up the representation of the system and the restraint. Subsequently performs [sampling](Stage_3.Sampling))
