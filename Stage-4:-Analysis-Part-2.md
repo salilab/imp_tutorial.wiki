@@ -1,6 +1,7 @@
 ## Post-clustering analysis
 In this stage we perform post-clustering analysis, determining the within-group precision and between-group similarity. These metrics can provide evidence of the accuracy of the clustering--meaning, to what degree the clusters truly represent the most likely set of configurations given the limited information used in the scoring functions.
 
+### Determining cluster precision (precision_rmsf.py)
 
 
 ## Additional analysis we can do
