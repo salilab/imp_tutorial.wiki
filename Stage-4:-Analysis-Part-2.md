@@ -3,9 +3,6 @@ In this stage we perform post-clustering analysis, determining the within-group 
 
 ### Determining cluster precision (precision_rmsf.py)
 
-
-## Additional analysis we can do
-
 ### Accuracy evaluation (accuracy.py)
 We have provided a script to evaluate the accuracy of a model against a native configuration.
 
