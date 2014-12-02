@@ -61,7 +61,7 @@ chain_of_super_rigid_bodies = [["Rpb4"],
 The movers section defines movement parameters and hierarchies of movers.  _rbtrans_ and _fbtrans_ set the maximum translation (in angstroms) allowed per MC step. _rbmaxrot_ is the maximum rotation for rigid-bodies in radians  
 _rigid_bodies_ is a python list defining the components that will be moved as rigid-bodies.  Components must be identified by the _domain_name_
 _super_rigid_bodies_ defines sets of rigid bodies that will move together in a subsequent super rigid body step.
-_chain_of_super_rigid_bodies_ sets movers along the connectivity chain of a subunit, grouping together connected rigid domains and/or beads. These groups will move rigidly. This mover helps to sample more efficiently complex topologies, made of several rigid bodies, connected by flexible linkers.
+_chain_of_super_rigid_bodies_ sets movers along the connectivity chain of a subunit. It groups sequence-connected rigid domains and/or beads into overlapping pairs and triplets. Each of these groups will be moved rigidly. This mover helps to sample more efficiently complex topologies, made of several rigid bodies, connected by flexible linkers.
 
 ***Build the Model Representation***
 The next bit of code takes the input files and creates an IMP hierarchy based on the given topology, rigid body lists and data files
