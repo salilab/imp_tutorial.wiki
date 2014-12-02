@@ -7,4 +7,4 @@ _Resolution = 0_ refers to atomic resolution, while _Resolution = 1_ and above s
 [Picture of some protein at multiple resolutions]
 
 **Gaussian Mixture Models**  
-A special case of resolution is electron density, which can be represented as a [gaussian mixture model](gmm).  This is used, at present, exclusively for scoring overlap with EM maps.
+A special case of resolution is electron density, which can be represented as a [Gaussian mixture model](gmm).  This is used, at present, exclusively for scoring overlap with EM maps.
