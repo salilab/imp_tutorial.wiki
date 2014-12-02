@@ -15,6 +15,9 @@ In this stage, we will initially define a representation of the system. Afterwar
 **Representation** 
 Very generally, the representation of a system is defined by all the variables that need to be determined based on input information, including the assignment of the system components to geometric objects (e.g. points, spheres, ellipsoids, and 3D Gaussian density functions). Our RNA Pol II representation employs spherical beads of varying sizes and 3D Gaussians, which coarsen domains of the complex using several resolution scales simultaneously. The spatial restraints discussed below will be applied to individual resolution scales as appropriate. Beads and Gaussians of a given domain were arranged into either a rigid-body or a flexible string, based on the available crystallographic structures and comparative models. In a rigid-body, all the beads and the Gaussians of a given domain have their relative distances constrained during configurational sampling, while in a flexible string the beads and the Gaussians are restrained by the sequence connectivity. 
 
+[[images/Multi-scale_representation.png]]
+_Multi-scale representation of Rpb1 subunit of RNA Pol II_
+
 **Electron Density as Gaussian Mixture Models**  
 [Gaussian mixture models](gmm) (GMMs) are used to greatly speed up scoring by approximating the electron density of individual subunits and experimental EM maps.  A GMM has been created for the experimental density map, and is stored in _emd_1883.map.mrc.gmm_50.mrc_.  The weight, center, and covariance matrix of each gaussian used to approximate the original EM density can be seen in the corresponding _.txt_ file.  
 [[images/em_raw.png|width=250px]]  [[images/em_gmm_50.png|width=250px]]  
