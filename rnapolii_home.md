@@ -8,7 +8,7 @@ The example home directory is:
 
 ## Background of RNA Polymerase II
 
-RNA Pol II is a eukaryotic complex that catalyzes DNA transcription to create RNA strands.  The complex consists of 12 protein subunits and a total of 550kDa.  
+[RNA Pol II](http://en.wikipedia.org/wiki/RNA_polymerase_II) is a eukaryotic complex that catalyzes DNA transcription to create RNA strands.  The complex consists of 12 protein subunits and a total of 550kDa.  
 
 
 ## Integrative Modeling RNA Polymerase II using IMP
