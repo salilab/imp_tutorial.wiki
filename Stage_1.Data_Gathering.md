@@ -6,7 +6,7 @@ In this stage, we find all available experimental data that we wish to utilize i
 * [Solution X-ray Scattering (SAXS)](http://integrativemodeling.org/nightly/doc/html/namespaceIMP_1_1saxs.html)
 * [Cysteine cross-linking](Cross-linking)
 * [Chemical cross-linking](Cross-linking)
-* [Electron Microscopy (2D or 3D maps)](EM)
+* [Electron Microscopy (2D or 3D maps)](http://integrativemodeling.org/nightly/doc/html/namespaceIMP_1_1em.html)
 * [FRET](FRET)
 * NMR Restraints ([CSP](CSP), [NOE](NOE), [J-couplings](J_couplings))
 * [Immunoprecipitation pull-down](Colocalization)
