@@ -23,8 +23,6 @@ The GMM of a subunit is the set of all 3D gaussian used to represent it, it it w
 **Dissecting the script**
 The script _./modeling/modeling.py_ sets up the representation of the system and the restraint. Subsequently performs [sampling](Stage_3.Sampling))
 
-
-
 **Header**  
 The header section defines the files used in model building and restraint generation.
 
@@ -60,10 +58,10 @@ super_rigid_bodies = [["Rpb4","Rpb7"]]
 chain_of_super_rigid_bodies = [["Rpb4"],
                                ["Rpb7"]]
 ```
-The movers section defines movement parameters and hierarchies of movers.  _rbtrans_ and _fbtrans_ set the maximum translation (in angstroms) allowed per MC step. _rbmaxrot_ is the maximum rotation for rigid bodies in radians?  
-_rigid_bodies_ is a python list defining the components that will be moved as rigid bodies.  Components must be identified by the _domain_name_
+The movers section defines movement parameters and hierarchies of movers.  _rbtrans_ and _fbtrans_ set the maximum translation (in angstroms) allowed per MC step. _rbmaxrot_ is the maximum rotation for rigid-bodies in radians  
+_rigid_bodies_ is a python list defining the components that will be moved as rigid-bodies.  Components must be identified by the _domain_name_
 _super_rigid_bodies_ defines sets of rigid bodies that will move together in a subsequent super rigid body step.
-_chain_of_super_rigid_bodies_ sets the connectivity of the rigid bodies? (/\/\/\ But this example has a list of two rigid bodies?? /\/\/\)
+_chain_of_super_rigid_bodies_ sets movers along the connectivity chain of a subunit, grouping together connected rigid domains and/or beads. These groups will move rigidly. This mover helps to sample more efficiently complex topologies, made of several rigid bodies, connected by flexible linkers.
 
 ***Build the Model Representation***
 The next bit of code takes the input files and creates an IMP hierarchy based on the given topology, rigid body lists and data files
