@@ -33,23 +33,23 @@ _rnapolii/data/topology.txt_
 |Rpb11|Rpb11 |1WCM_new.fasta.txt|1WCM:K|1WCM_map_fitted.pdb|K|all      |0|10|0 |
 |Rpb12|Rpb12 |1WCM_new.fasta.txt|1WCM:L|1WCM_map_fitted.pdb|L|all      |0|10|0 |
 ```
-* **directories**: Lists paths relative to the topology file where 
+* **directories**: Lists paths (relative to the topology file) where various inputs can be found.
 * **component_name**: Name of the component (chain).  Serves as the parent hierarchy for this structure.
-* **domain_name**: Allows subdivision of chains into individual domains. See note below *
-* **fasta_fn**: Name of fasta file containing this component
-* **fasta_id**: String found in fasta sequence header line 
-* **pdb_fn**: Name of pdb file with coordinates (if available)
-* **chain**: chain ID of this domain in the pdb file
+* **domain_name**: Allows subdivision of chains into individual domains. See note below.
+* **fasta_fn**: Name of FASTA file containing this component.
+* **fasta_id**: String found in FASTA sequence header line.
+* **pdb_fn**: Name of PDB file with coordinates (if available).
+* **chain**: Chain ID of this domain in the PDB file.
 * **residue_range**: Comma delimited pair defining range. -1 = last residue. all = [1,-1]
-* **pdb_offset**: Offset to sync PDB residue numbering with fasta numbering.
-* **bead_size**: the size (in residues) of beads used to model areas not covered by PDB coordinates
-* **em_residues**: The number of gaussians used to model the electron density of this domain.  Set to zero if no EM fitting will be done.
+* **pdb_offset**: Offset to sync PDB residue numbering with FASTA numbering.
+* **bead_size**: The size (in residues) of beads used to model areas not covered by PDB coordinates.
+* **em_residues**: The number of Gaussians used to model the electron density of this domain.  Set to zero if no EM fitting will be done.
 
 ---
 
 \* **Note on Domain Selection** 
-A model consists of a number of individual units, referred to as domains.  Each domain can be an individual chain, or a subset of a chain and these domains are used to set rigid body movers.  A chain may be separated into multiple domains if the user wishes different sections to move independently, and/or analyze the portions separately.  
+A model consists of a number of individual units, referred to as domains.  Each domain can be an individual chain, or a subset of a chain, and these domains are used to set rigid body movers.  A chain may be separated into multiple domains if the user wishes different sections to move independently, and/or analyze the portions separately.  
 
 ===
-Back to [Stage 2: Representation](Stage_2.Representation)  
-Start of [RNA Polymerase II example](rnapolii)
+Back to [[Stage 2: Representation]]  
+Start of [RNA Polymerase II example](rnapolii_home)
