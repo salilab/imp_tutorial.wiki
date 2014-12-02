@@ -121,12 +121,12 @@ ev = IMP.pmi.restraints.stereochemistry.ExcludedVolumeSphere(representation,reso
 ev.add_to_model()
 outputobjects.append(ev)
 ```
-The excluded volume restraint is calculated at resolution 10 (10 residues per bead)
+The excluded volume restraint is calculated at [resolution](resolution) 10 (10 residues per bead)
 
 
 **Crosslinks**
 
-A [crosslinking restraint](crosslinking) is implemented as a sigmoidal restraint between two residues.  The two residues are each defined by the protein (component) name and the residue number.  The format of the input file containing these restraints must be explicitly defined the format of the [input data file](Stage_1.Data_Gathering).
+A [crosslinking restraint](Cross Linking) is implemented as a sigmoidal restraint between two residues.  The two residues are each defined by the protein (component) name and the residue number.  The format of the input file containing these restraints must be explicitly defined the format of the [input data file](Stage_1.Data_Gathering).
 
 ```python
 # Define format of cross-link data files.
@@ -184,8 +184,8 @@ representation.optimize_floppy_bodies(10)
 I don't know why this is necessary...so Riccardo or Charles put something here.
 
 ```python
-resdensities=bm.get_density_hierarchies([t.domain_name for t in domains])
-mass=sum((IMP.atom.Mass(p).get_mass() for h in resdensities for p in IMP.atom.get_leaves(h)))
+resdensities = bm.get_density_hierarchies([t.domain_name for t in domains])
+mass = sum((IMP.atom.Mass(p).get_mass() for h in resdensities for p in IMP.atom.get_leaves(h)))
 
 gemt = IMP.pmi.restraints.em.GaussianEMRestraint(resdensities,
                                                  target_gmm_file,
