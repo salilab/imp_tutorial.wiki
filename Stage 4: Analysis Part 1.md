@@ -85,4 +85,4 @@ Next can examine the localization densities along with the original input file t
 
 << insert chimera screen shots (maybe one from each cluster?>>
 
-For quantitative analysis of the clustering results we need to call another script (see [Part 2](Stage-4:-Analysis-Part-2)).
+For quantitative analysis of the clustering results we need to call another script (see [Part 2](https://github.com/salilab/imp_tutorial/wiki/Stage-4:-Analysis-Part-2) ).
