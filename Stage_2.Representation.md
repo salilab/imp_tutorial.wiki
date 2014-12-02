@@ -1,10 +1,19 @@
 ## RNA Polymerase II Example:
 ---
-### Stage 2 - Representation 
-In this stage, the topology of the structural model is determined and the treatment of spatial restraints is defined.  This is performed using the script _./modeling/modeling.py_ and uses the [topology file](topology_file), _topology.txt_, to define the system components and their representation parameters.
+### Stage 2 - Representation of subunits and translation of the data into spatial restraints
+
+In this stage, we will initially define a representation of the system. Afterwards, we will convert the data into spatial restraints.  This is performed using the script _./modeling/modeling.py_ and uses the [topology file](topology_file), _topology.txt_, to define the system components and their representation parameters.
 
 
 
+
+
+
+
+### Setting up Model Representation in IMP
+
+**Representation** 
+Very generally, the representation of a system is defined by all the variables that need to be determined based on input information, including the assignment of the system components to geometric objects (e.g. points, spheres, ellipsoids, and 3D Gaussian density functions). Our RNA Pol II representation employs spherical beads of varying sizes and 3D Gaussians, which coarsen domains of the complex using several resolution scales simultaneously. The spatial restraints discussed below will be applied to individual resolution scales as appropriate. Beads and Gaussians of a given domain were arranged into either a rigid-body or a flexible string, based on the available crystallographic structures and comparative models. In a rigid-body, all the beads and the Gaussians of a given domain have their relative distances constrained during configurational sampling, while in a flexible string the beads and the Gaussians are restrained by the sequence connectivity. 
 
 **Electron Density as Gaussian Mixture Models**  
 [Gaussian mixture models](gmm) (GMMs) are used to greatly speed up scoring by approximating the electron density of individual subunits and experimental EM maps.  A GMM has been created for the experimental density map, and is stored in _emd_1883.map.mrc.gmm_50.mrc_.  The weight, center, and covariance matrix of each gaussian used to approximate the original EM density can be seen in the corresponding _.txt_ file.  
@@ -14,9 +23,9 @@ _EM raw data (left) and represented as a 50 gaussian mixture model (right)_
 All subunits that will be scored using the EM density must be approximated as GMMs. This can be done automatically in the [topology file](topology_file). The tutorial has already created these for Rpb4 and Rpb7 and are located in their respective _.mrc_ and _.txt_ files. 
 
 
-### Setting up Model Representation in IMP
+The script _./modeling/modeling.py_ sets up the representation of the system and subsequently performs [sampling](Stage_3.Sampling))
 
-The script _./modeling/modeling.py_ sets up the above representation (and also performs [sampling](Stage_3.Sampling))
+
 
 **Header**  
 The header section defines the files used in model building and restraint generation.
