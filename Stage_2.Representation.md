@@ -22,15 +22,12 @@ Beads and Gaussians of a given domain are arranged into either a rigid-body or a
 [[images/Multi-scale_representation.png]]
 _Multi-scale representation of Rpb1 subunit of RNA Pol II_
 
-**Electron Density as Gaussian Mixture Models**  
-[Gaussian mixture models](gmm) (GMMs) are used to greatly speed up scoring by approximating the electron density of individual subunits and experimental EM maps.  A GMM has been created for the experimental density map, and is stored in _emd_1883.map.mrc.gmm_50.mrc_.  The weight, center, and covariance matrix of each gaussian used to approximate the original EM density can be seen in the corresponding _.txt_ file.  
-[[images/em_raw.png|width=250px]]  [[images/em_gmm_50.png|width=250px]]  
-_EM raw data (left) and represented as a 50 gaussian mixture model (right)_
+
 
 All subunits that will be scored using the EM density must be approximated as GMMs. This can be done automatically in the [topology file](topology_file). The tutorial has already created these for Rpb4 and Rpb7 and are located in their respective _.mrc_ and _.txt_ files. 
 
-
-The script _./modeling/modeling.py_ sets up the representation of the system and subsequently performs [sampling](Stage_3.Sampling))
+**Dissecting the script**
+The script _./modeling/modeling.py_ sets up the representation of the system and the restraint. Subsequently performs [sampling](Stage_3.Sampling))
 
 
 
