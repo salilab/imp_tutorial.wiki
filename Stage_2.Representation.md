@@ -85,7 +85,7 @@ representation.shuffle_configuration(50)
 
 bm.scale_bead_radii(40,0.8)
 ```
-We remove any bias from the initial starting configuration of the structures 
+The first line randomize the initial configuration to remove any bias from the initial starting configuration read from input pubs. Since each subunit is composed of rigid bodies (i.e., beads constrained in a structure) and flexible beads, the configuration of the system is initialized by placing each rigid body and each bead randomly in a box with a side of 50 Angstrom, and far from each other enough to prevent any steric clash. The Rigid bodies are also randomly rotated.  
 
 **Define degrees of freedom**
 ```python
