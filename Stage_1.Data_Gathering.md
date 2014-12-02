@@ -12,17 +12,17 @@ In this stage, we find all available experimental data that we wish to utilize i
 * [Immunoprecipitation pull-down](Colocalization)
 * Atomic resolution structures (PDB, RMF from experimental data or [homology modeling](homology))
 
-### Data for RNA Polymerase II
+### Data for yeast RNA Polymerase II
 The data folder in the rnapolii home directory gives a list of the data included in this example:
 
-* Sequence Information (FASTA File)
-* Electron Density Maps (.mrc, .txt files)
-* High Resolution Structure (PDB file)
-* Lysine Cross Links
+* Sequence Information (FASTA Files for each subunit)
+* [Electron Density Maps](http://www.ebi.ac.uk/pdbe/entry/EMD-1883/visualization) (.mrc, .txt files)
+* [High Resolution Structure from x-ray crystallography](http://www.rcsb.org/pdb/explore/explore.do?structureId=1WCM) (PDB file)
+* Chemical crosslinking datasets (we use two data sets, one from [Al Burlingame](http://www.mcponline.org/content/13/2/420.long) lab, and another from [Juri Rappsilber](http://emboj.embopress.org/content/29/4/717) lab)
 
 
 **FASTA File**  
-Each residue included in modeling must be explicitly defined in the FASTA text file.  Each individual component (chain) is identified by the string in the FASTA header line.  From _1WCM.fasta.txt_:
+Each residue included in modeling must be explicitly defined in the FASTA text file.  Each individual component (i.e., a protein chain) is identified by the string in the FASTA header line.  From _1WCM.fasta.txt_:
 
 ```
 >1WCM:A
@@ -38,9 +38,9 @@ SDNISRKYEISFGKIYVTKPMVNESDGVTHALYPQEARLRNLTYSSGLFVDVKKRTYEAIDVPGRELKYELIAEESEDDS
 defines two chains with unique IDs of 1WCM:A and 1WCM:B respectively.  The entire complex is 12 chains and 4582 residues.
 
 **Electron Density Map**  
-An electron density map of the entire RNA Poly II complex [where is this from?..external link].  The raw data file for this is stored in _emd_1883.map.mrc_.  
+The electron density map of the entire RNA Poly II complex is 20.9 Angstrom resolution.  The raw data file for this is stored in _emd_1883.map.mrc_.  
 [[images/em_raw.png|width=300px]]  
-_Electron Microscopy Density for RNA Polymerase II_
+_Electron Microscopy Density for yeast RNA Polymerase II_
 
 **PDB File**  
 High resolution coordinates for all 12 chains of RNA Pol II are found in _1WCM.pdb_.  
@@ -48,7 +48,7 @@ High resolution coordinates for all 12 chains of RNA Pol II are found in _1WCM.p
 _Coordinates from PDBID [1WCM](http://www.rcsb.org/pdb/explore.do?structureId=1wcm)_
 
 **Chemical Cross-Links**  
-Chemical cross-linking data is located in _polii_xlinks.csv_ and _polii_juri.csv_.  These files are four columns, containing the protein and residue number for each of the two linker residues.
+All Chemical cross-linking data is located in _polii_xlinks.csv_ and _polii_juri.csv_.  These files are four columns, containing the protein and residue number for each of the two linker residues.
 
 ```
 prot1,res1,prot2,res2
@@ -56,7 +56,7 @@ Rpb1,34,Rpb1,49
 Rpb1,101,Rpb1,143
 Rpb1,101,Rpb1,176
 ```
-The length of the cross link, 21 angstroms, is hard-coded into the modeling script.  
+The length of the DSS/BS3 cross-linker reagent, 21 angstroms, is hard-coded into the modeling script.  
 
 ---
 
