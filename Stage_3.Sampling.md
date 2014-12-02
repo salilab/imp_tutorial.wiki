@@ -2,7 +2,7 @@
 
 ### Step 3 - Sampling
 
-With the system representation built and data restraints entered, the system is now ready to sample configurations.  We set up a replica exchange object, _mc1_:
+With the system representation built and data restraints entered, the system is now ready to sample configurations.  A replica exchange run can be set up using the macro _ReplicaExchange0_:
 
 ```python
 mc1=IMP.pmi.macros.ReplicaExchange0(m,
@@ -21,18 +21,30 @@ mc1=IMP.pmi.macros.ReplicaExchange0(m,
                                     number_of_best_scoring_models=100,
                                     monte_carlo_steps=num_mc_steps,
                                     number_of_frames=num_frames,
-                                    do_clean_first=True,
                                     global_output_directory="output")
 ```
-Input Parameters are:
-* The IMP model, _m_
-* The system representation, _representation_
-* _sampleobjects_ contains a list of structural components (generally _representation_) and restraints with ambiguous parameters which will be sampled
-* _outputobjects_ contains a list of structural objects and restraints that will be included in output.
-* Temperature parameters **Would these need to change based on system setup?  Do we just guess temperatures?**
+Input Parameters and [Defaults] are:
+* **_m_**: The IMP model
+* **_representation_**: The system [representation](Stage_2.Representation)
+* **_sampleobjects_**: a list of structural components (generally _representation_) that will be moved and restraints with parameters that need to be sampled
+* **_outputobjects_**: a list of structural objects and restraints that will be included in output
+* **_crosslink_restraints_**: List of cross-link restraints to be included in the RMF file for visualization
+* **_monte_carlo_temperature_**: This temperature may need to be optimized based on post-sampling analysis [1.0]
+* **_simulated_annealing_**: Flag to either do or not do annealing.  [True]
+* **_simulated_annealing_minimum_temperature_**: Should be same as _monte_carlo_temperature_ [1.0]
+* **_simulated_annealing_maximum_temperature_**: [2.5]
+* **_simulated_annealing_minimum_temperature_frames_**: Number of frames to compute at minimum temp [200]
+* **_simulated_annealing_maximum_temperature_**: Number of frames to compute at temps >_simulated_annealing_maximum_temperature_  [20]
+* **_replica_exchange_minimum_temperature_**: Should be same as _monte_carlo_temperature_ [1.0]
+* **_replica_exchange_maximum_temperature_**: High temperature for Replica Exchange [2.5]
+* **_monte_carlo_steps_**: Total number of MC steps between outputted frames [10]
+* **_number_of_frames_**: Number of frames to output [1000]
+* **_number_of_best_scoring_models_**: number of top-scoring PDBs to keep around for analysis [500]
+* **_global_output_directory_**: Folder that will be created to house output. [./output]
 
 
-To begin sampling:
+---
+To begin sampling, execute the macro built above:
 
 ```python
 mc1.execute_macro()
