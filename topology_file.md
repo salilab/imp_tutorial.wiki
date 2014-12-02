@@ -6,9 +6,9 @@ The topology file stores the basic information needed to create a structural mod
 
 The system topology is set via a pipe-delimited file. 
 
-This example file can be found in the [RNA Polymerase II example](rnapolii)
+This example file can be found in the [RNA Polymerase II example](rnapolii_home)
 
-_./data/topology.txt_
+_rnapolii/data/topology.txt_
 ```
 |directories|
 |pdb_dir|./|
