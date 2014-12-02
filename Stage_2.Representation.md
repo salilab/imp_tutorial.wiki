@@ -21,10 +21,10 @@ _Multi-scale representation of Rpb1 subunit of RNA Pol II_
 The GMM of a subunit is the set of all 3D Gaussians used to represent it; it will be used to calculate the EM score. The calculation of the GMM of a subunit can be done automatically in the [topology file](topology_file). For the purposes of this tutorial, we already created these for Rpb4 and Rpb7 and placed them in the `rnapolii/data` directory in their respective _.mrc_ and _.txt_ files. 
 
 **Dissecting the script**
-The script _./modeling/modeling.py_ sets up the representation of the system and the restraint. Subsequently performs [sampling](Stage_3.Sampling))
+The script _rnapolii/modeling/modeling.py_ sets up the representation of the system and the restraint. (Subsequently it also performs [sampling](Stage_3.Sampling), but more on that later.)
 
 **Header**  
-The header section defines the files used in model building and restraint generation.
+The first part of the script defines the files used in model building and restraint generation.
 
 ```python
 #---------------------------
@@ -43,28 +43,36 @@ The first section defines where input files are located.  The [_topology_file_](
 num_frames = 20000
 num_mc_steps = 10
 ```
-MC sampling parameters define the number of frames (model structures) which will be outputted during sampling. _num_mc_steps_ defines the number of Monte Carlo steps between outputted frames.  This setup would then encompass 200000 MC steps in total. 
+MC sampling parameters define the number of frames (model structures) which will be output during sampling. _num_mc_steps_ defines the number of Monte Carlo steps between output frames.  This setup would therefore encompass 200000 MC steps in total. 
 
 ```python
 #--------------------------
 # Create movers
 #--------------------------
-rbmaxtrans = 2.00
-fbmaxtrans = 3.00
-rbmaxrot = 0.04
+
+# rigid body movement params
+rb_max_trans = 2.00
+rb_max_rot = 0.04
+
+# flexible bead movement
+bead_max_trans = 3.00
+
 rigid_bodies = [["Rpb4"],
                 ["Rpb7"]]
 super_rigid_bodies = [["Rpb4","Rpb7"]]
 chain_of_super_rigid_bodies = [["Rpb4"],
                                ["Rpb7"]]
 ```
-The movers section defines movement parameters and hierarchies of movers.  _rbtrans_ and _fbtrans_ set the maximum translation (in angstroms) allowed per MC step. _rbmaxrot_ is the maximum rotation for rigid-bodies in radians  
-_rigid_bodies_ is a python list defining the components that will be moved as rigid-bodies.  Components must be identified by the _domain_name_
+The movers section defines movement parameters and hierarchies of movers.  _rb_max_trans_ and _bead_max_trans_ set the maximum translation (in angstroms) allowed per MC step. _rb_max_rot_ is the maximum rotation for rigid bodies in radians.
+
+_rigid_bodies_ is a Python list defining the components that will be moved as rigid bodies.  Components must be identified by the _domain_name_.
+
 _super_rigid_bodies_ defines sets of rigid bodies that will move together in a subsequent super rigid body step.
+
 _chain_of_super_rigid_bodies_ sets movers along the connectivity chain of a subunit. It groups sequence-connected rigid domains and/or beads into overlapping pairs and triplets. Each of these groups will be moved rigidly. This mover helps to sample more efficiently complex topologies, made of several rigid bodies, connected by flexible linkers.
 
 ***Build the Model Representation***
-The next bit of code takes the input files and creates an IMP hierarchy based on the given topology, rigid body lists and data files
+The next bit of code takes the input files and creates an [IMP hierarchy](http://integrativemodeling.org/nightly/doc/html/classIMP_1_1atom_1_1Hierarchy.html) based on the given topology, rigid body lists and data files:
 
 ```python
 # Initialize model
@@ -82,7 +90,7 @@ bm = IMP.pmi.macros.BuildModel(m,
 
 representation = bm.get_representation()
 ```
-The representation object is the list of molecular hierarchies that define the model that are passed to subsequent functions
+The representation object returned holds a list of molecular hierarchies that define the model, that are passed to subsequent functions.
 
 ```python
 # Randomize the initial configuration before sampling
@@ -90,23 +98,22 @@ representation.shuffle_configuration(50)
 
 bm.scale_bead_radii(40,0.8)
 ```
-The first line randomize the initial configuration to remove any bias from the initial starting configuration read from input pubs. Since each subunit is composed of rigid bodies (i.e., beads constrained in a structure) and flexible beads, the configuration of the system is initialized by placing each rigid body and each bead randomly in a box with a side of 50 Angstrom, and far from each other enough to prevent any steric clash. The Rigid bodies are also randomly rotated.  
+The first line randomizes the initial configuration to remove any bias from the initial starting configuration read from input files. Since each subunit is composed of rigid bodies (i.e., beads constrained in a structure) and flexible beads, the configuration of the system is initialized by placing each rigid body and each randomly in a box with a side of 50 Angstroms, and far enough from each other to prevent any steric clashes. The rigid bodies are also randomly rotated.  
 
-The second line is used to scale the excluded volume of large coarse grained beads. In some cases, coarse graining based on the number of residues is not doing a good job in capturing the excluded volume radius of a domain. This function helps to customize the coarse graining by scaling the initial values.
+The second line is used to scale the excluded volume of large coarse grained beads. In some cases, coarse graining based on the number of residues does not do a good job in capturing the excluded volume radius of a domain. This function helps to customize the coarse graining by scaling the initial values.
 
 **Define degrees of freedom**
 ```python
 # Add default mover parameters to simulation
-representation.set_rigid_bodies_max_rot(rbmaxrot)
-representation.set_floppy_bodies_max_trans(fbmaxtrans)
-representation.set_rigid_bodies_max_trans(rbmaxtrans)
+representation.set_rigid_bodies_max_rot(rb_max_rot)
+representation.set_floppy_bodies_max_trans(bead_max_trans)
+representation.set_rigid_bodies_max_trans(rb_max_trans)
 ```
 Each representation can have its own set of mover parameters.  Here, we add them to the object.
 
 ```python
-# These lists define what objects are sampled and what objects produce output
-outputobjects = []
-sampleobjects = []
+outputobjects = [] # reporter objects (for stat files)
+sampleobjects = [] # sampling objects
 
 # Add the movers to the sample and representation lists
 outputobjects.append(representation)
@@ -123,8 +130,6 @@ After defining the representation of the model, we define the restraints by whic
 **Excluded Volume Restraint**
 ```python
 ev = IMP.pmi.restraints.stereochemistry.ExcludedVolumeSphere(representation,resolution=10)
-
-# Add to the model and append to output objects
 ev.add_to_model()
 outputobjects.append(ev)
 ```
@@ -133,10 +138,9 @@ The excluded volume restraint is calculated at [resolution](resolution) 10 (10 r
 
 **Crosslinks**
 
-A [crosslinking restraint](Cross Linking) is implemented as a sigmoidal restraint between two residues.  The two residues are each defined by the protein (component) name and the residue number.  The format of the input file containing these restraints must be explicitly defined the format of the [input data file](Stage_1.Data_Gathering).
+A [crosslinking restraint](Cross Linking) is implemented as a sigmoidal restraint between two residues.  The two residues are each defined by the protein (component) name and the residue number.  The script here extracts the correct four columns that provide this information from the [input data file](Stage_1.Data_Gathering).
 
 ```python
-# Define format of cross-link data files.
 columnmap={}
 columnmap["Protein1"]="pep1.accession"
 columnmap["Protein2"]="pep2.accession"
