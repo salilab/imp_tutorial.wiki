@@ -1,5 +1,4 @@
-## RNA Polymerase II Example:
----
+## RNA Polymerase II stalk modeling
 ### Stage 2 - Representation of subunits and translation of the data into spatial restraints
 
 In this stage, we will initially define a representation of the system. Afterwards, we will convert the data into spatial restraints.  This is performed using the script _rnapolii/modeling/modeling.py_ and uses the [topology file](topology_file), _topology.txt_, to define the system components and their representation parameters.
