@@ -10,11 +10,11 @@ IMP basic functionalities can be considered as a "modeling language", consisting
 * [Integrative Modeling](http://integrativemodeling.org/nightly/doc/html/introduction.html): Describes the theory and general workflow of integrative modeling  
 * [The basics of IMP](imp): Introduces the functionality of IMP and walks through building and manipulation of simple systems of particles.
 
-### Example System:  Modeling RNA Polymerase II
+### Example System:  Modeling RNA Polymerase II stalk
 
 [[images/integrative.png|width=600px]] 
 
-The [RNA Pol II example](rnapolii_home) walks through the four stages of integrative modeling on an example biological complex with atomic resolution structures, chemical crosslinking data and an electron microscopy density map.
+This [example](rnapolii_home) walks through the four stages of integrative modeling on an example biological complex with atomic resolution structures, chemical crosslinking data and an electron microscopy density map. The example will go through the modeling of the stalk of RNA Polymerase II stalk, consisting of two subunits: Rpb4 and Rpb7.
 
 
 
