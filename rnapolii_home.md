@@ -12,10 +12,10 @@ Structural modeling using IMP is divided into four stages.  A complete discussio
 
 [[images/integrative.png|width=600px]] 
 
-[**Stage 1 - Data Gathering**](Stage_1.Data_Gathering): Collect biophysical data that can be used as structural restraints and constraints
+[[Stage 1: Data Gathering]]: Collect biophysical data that can be used as structural restraints and constraints
 
-[**Stage 2 - Representation**](Stage_2.Representation): Define representations for the RNA Poly II structural model and define each data point as a scoring function.
+[[Stage 2: Representation]]: Define representations for the RNA Poly II structural model and define each data point as a scoring function.
 
-[**Stage 3 - Sampling**](Stage_3.Sampling): Run a sampling protocol to find good scoring conformations.  
+[[Stage 3: Sampling]]: Run a sampling protocol to find good scoring conformations.  
 
-[**Stage 4 - Analysis**](Stage_4.Analysis): Analysis of the good scoring conformations.  Clustering; uncertainty; precision; etc...
+[[Stage 4: Analysis|Stage 4: Analysis Part 1]]: Analysis of the good scoring conformations.  Clustering; uncertainty; precision; etc...
