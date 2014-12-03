@@ -8,6 +8,7 @@ This example utilizes chemical cross-linking coupled with mass spectrometry, neg
 
 
 ## Integrative Modeling RNA Polymerase II stalk using IMP
+
 Structural modeling using IMP is divided into four stages.  A complete discussion of these is given on the [integrative modeling page](integrative_modeling).  This example will use data from chemical cross linking, EM and x-ray crystallography to localize two subunits of RNA Polymerase II (Rpb4, Rpb7) to a static core of ten subunits.
 
 [[images/integrative.png|width=600px]] 
