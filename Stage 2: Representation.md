@@ -220,5 +220,5 @@ outputobjects.append(gemt)
 Completion of these steps sets the energy function.  The next step is [[Stage 3: Sampling]].
 
 ---
-[RNA Poly II Home](rnapolii_home)  
+[RNA Poly II Home](RNA Pol II stalk)  
 [Tutorial Home](home)
