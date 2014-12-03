@@ -13,6 +13,11 @@ Structural modeling using IMP is divided into four stages.  A complete discussio
 
 [[images/integrative.png|width=600px]] 
 
+The first three modeling stages are all contained within one script, `modeling.py`. You can get started by simply running this script after IMP is installed:
+```bash
+python modeling.py
+```
+Click the links below to see a breakdown of all the modeling steps.
 [[Stage 1: Data Gathering]]: Collect biophysical data that can be used as structural restraints and constraints
 
 [[Stage 2: Representation]]: Define representations for the RNA Poly II structural model and define each data point as a scoring function.
