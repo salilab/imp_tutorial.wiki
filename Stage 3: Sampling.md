@@ -1,5 +1,4 @@
-## RNA Polymerase II Example
-
+## RNA Polymerase II stalk modeling
 ### Step 3 - Sampling
 
 With the system representation built and data restraints entered, the system is now ready to sample configurations.  A replica exchange run can be set up using the macro _ReplicaExchange0_:
