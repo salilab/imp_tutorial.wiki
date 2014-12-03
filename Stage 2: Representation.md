@@ -67,9 +67,9 @@ The movers section defines movement parameters and hierarchies of movers.  _rb_m
 
 _rigid_bodies_ is a Python list defining the components that will be moved as rigid bodies.  Components must be identified by the _domain_name_.
 
-_super_rigid_bodies_ defines sets of rigid bodies that will move together in a subsequent super rigid body step.
+_super_rigid_bodies_ defines sets of rigid bodies and beads that will move together in an additional Monte Carlo move.
 
-_chain_of_super_rigid_bodies_ sets movers along the connectivity chain of a subunit. It groups sequence-connected rigid domains and/or beads into overlapping pairs and triplets. Each of these groups will be moved rigidly. This mover helps to sample more efficiently complex topologies, made of several rigid bodies, connected by flexible linkers.
+_chain_of_super_rigid_bodies_ sets additional Monte Carlo movers along the connectivity chain of a subunit. It groups sequence-connected rigid domains and/or beads into overlapping pairs and triplets. Each of these groups will be moved rigidly. This mover helps to sample more efficiently complex topologies, made of several rigid bodies, connected by flexible linkers.
 
 ***Build the Model Representation***
 The next bit of code takes the input files and creates an [IMP hierarchy](http://integrativemodeling.org/nightly/doc/html/classIMP_1_1atom_1_1Hierarchy.html) based on the given topology, rigid body lists and data files:
@@ -96,20 +96,18 @@ The representation object returned holds a list of molecular hierarchies that de
 # Randomize the initial configuration before sampling
 representation.shuffle_configuration(50)
 
-bm.scale_bead_radii(40,0.8)
 ```
-The first line randomizes the initial configuration to remove any bias from the initial starting configuration read from input files. Since each subunit is composed of rigid bodies (i.e., beads constrained in a structure) and flexible beads, the configuration of the system is initialized by placing each rigid body and each randomly in a box with a side of 50 Angstroms, and far enough from each other to prevent any steric clashes. The rigid bodies are also randomly rotated.  
+This line randomizes the initial configuration to remove any bias from the initial starting configuration read from input files. Since each subunit is composed of rigid bodies (i.e., beads constrained in a structure) and flexible beads, the configuration of the system is initialized by placing each rigid body and each randomly in a box with a side of 50 Angstroms, and far enough from each other to prevent any steric clashes. The rigid bodies are also randomly rotated.  
 
-The second line is used to scale the excluded volume of large coarse grained beads. In some cases, coarse graining based on the number of residues does not do a good job in capturing the excluded volume radius of a domain. This function helps to customize the coarse graining by scaling the initial values.
 
-**Define degrees of freedom**
+**Additional parameters and lists**
 ```python
 # Add default mover parameters to simulation
 representation.set_rigid_bodies_max_rot(rb_max_rot)
 representation.set_floppy_bodies_max_trans(bead_max_trans)
 representation.set_rigid_bodies_max_trans(rb_max_trans)
 ```
-Each representation can have its own set of mover parameters.  Here, we add them to the object.
+Here, we set the maximum rotation and translation for rigid bodies and "floppy bodies" (which are our flexible strings of beads).
 
 ```python
 outputobjects = [] # reporter objects (for stat files)
@@ -119,13 +117,13 @@ sampleobjects = [] # sampling objects
 outputobjects.append(representation)
 sampleobjects.append(representation)
 ```
-We would like to both sample, and output the positions of the structural model.  Therefore, they must be added to both the output and sample lists. 
+We would like to both sample, and output the information about the structural model.  Therefore, they must be added to both the output and sample lists. 
 
 ---
 
 ### Set up Restraints
 
-After defining the representation of the model, we define the restraints by which the individual structural models will be scored.
+After defining the representation of the model, we build the restraints by which the individual structural models will be scored based on the input data.
 
 **Excluded Volume Restraint**
 ```python
@@ -138,7 +136,7 @@ The excluded volume restraint is calculated at [resolution](resolution) 10 (10 r
 
 **Crosslinks**
 
-A [crosslinking restraint](Cross Linking) is implemented as a sigmoidal restraint between two residues.  The two residues are each defined by the protein (component) name and the residue number.  The script here extracts the correct four columns that provide this information from the [input data file](Stage_1.Data_Gathering).
+A [crosslinking restraint](Cross Linking) is implemented as a distance restraint between two residues.  The two residues are each defined by the protein (component) name and the residue number.  The script here extracts the correct four columns that provide this information from the [input data file](Stage_1.Data_Gathering).
 
 ```python
 columnmap={}
@@ -147,18 +145,14 @@ columnmap["Protein2"]="pep2.accession"
 columnmap["Residue1"]="pep1.xlinked_aa"
 columnmap["Residue2"]="pep2.xlinked_aa"
 columnmap["IDScore"]=None
-columnmap["XLUniqueID"]=None
 ```
 
 ```python
-ids_map=IMP.pmi.tools.map()
-ids_map.set_map_element(1.0,1.0)
-xl1 = IMP.pmi.restraints.crosslinking.ISDCrossLinkMS(simo,
+xl1 = IMP.pmi.restraints.crosslinking.ISDCrossLinkMS(representation,
                                    datadirectory+'polii_xlinks.csv',
                                    length=21.0,            
                                    slope=0.01,
                                    columnmapping=columnmap,
-                                   ids_map=ids_map,
                                    resolution=1.0,          
                                    label="Trnka",
                                    csvfile=True)
@@ -166,19 +160,11 @@ xl1 = IMP.pmi.restraints.crosslinking.ISDCrossLinkMS(simo,
 xl1.add_to_model()   
 ```
 An object _xl1_ for this crosslinking restraint is created and then added to the model.
-* _length_: Mean length of the crosslink
-* _slope_: Slope of linear energy function added to sigmoidal restraint (in kcal/angstrom)???
+* _length_: The maximum length of the crosslink
+* _slope_: Slope of linear energy function added to sigmoidal restraint
 * _columnmapping_: Defining the structure of the input file
-* _ids_map_: ??
 * _resolution_: The resolution at which the restraint is evaluated. 1 = residue level
-* _label_: A label for this set of cross links - helpful to identify them later
-
-```python       
-xl1.set_psi_is_sampled(True)   
-psi=xl1.get_psi(1.0)[0]        
-psi.set_scale(0.05)
-```
-Here is where the Bayesian component is defined.  The uncertainty parameter, `psi`, will be sampled by the system.
+* _label_: A label for this set of cross links - helpful to identify them later in the stat file
 
 ```python
 # Since we are sampling psi, crosslink restraint must be added to sampleobjects
@@ -192,20 +178,19 @@ outputobjects.append(xl1)
 # optimize a bit before adding the EM restraint
 representation.optimize_floppy_bodies(10)
 ```
-I don't know why this is necessary...so Riccardo or Charles put something here.
+All flexible beads are initially optimized for 10 Monte Carlo steps, keeping the rigid body fixed in the space.
 
 ```python
-resdensities = bm.get_density_hierarchies([t.domain_name for t in domains])
-mass = sum((IMP.atom.Mass(p).get_mass() for h in resdensities for p in IMP.atom.get_leaves(h)))
-
-gemt = IMP.pmi.restraints.em.GaussianEMRestraint(resdensities,
+em_components = bm.get_density_hierarchies([t.domain_name for t in domains])
+gemt = IMP.pmi.restraints.em.GaussianEMRestraint(em_components,
                                                  target_gmm_file,
-                                                 target_mass_scale=mass,
-                                                 slope=0.000001,           # What is this slope?
-                                                 target_radii_scale=3.0)   # What is this scale?
+                                                 scale_target_to_mass=True,
+                                                 slope=0.000001,
+                                                 weight=100.0)
 gemt.add_to_model()
+outputobjects.append(gemt)
 ```
-To weight the EM restraint properly:  (what values and why this?  Is it arbitrary?)
+Set the EM restraint weight to 100 (the value was heuristically found): 
 
 ```python
 gemt.set_weight(100.0)
