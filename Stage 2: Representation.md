@@ -171,7 +171,7 @@ An object _xl1_ for this crosslinking restraint is created and then added to the
 * _columnmapping_: Defining the structure of the input file
 * _ids_map_: ??
 * _resolution_: The resolution at which the restraint is evaluated. 1 = residue level
-* _label_: Label of the cross links (why needed?)
+* _label_: A label for this set of cross links - helpful to identify them later
 
 ```python       
 xl1.set_psi_is_sampled(True)   
