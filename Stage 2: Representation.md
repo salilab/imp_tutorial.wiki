@@ -172,13 +172,14 @@ sampleobjects.append(xl1)
 outputobjects.append(xl1)
 ```
 
-**EM Restraint**
-
 ```python
 # optimize a bit before adding the EM restraint
 representation.optimize_floppy_bodies(10)
 ```
 All flexible beads are initially optimized for 10 Monte Carlo steps, keeping the rigid body fixed in the space.
+
+
+**EM Restraint**
 
 ```python
 em_components = bm.get_density_hierarchies([t.domain_name for t in domains])
@@ -190,11 +191,11 @@ gemt = IMP.pmi.restraints.em.GaussianEMRestraint(em_components,
 gemt.add_to_model()
 outputobjects.append(gemt)
 ```
-Set the EM restraint weight to 100 (the value was heuristically found): 
+The GaussianEMRestraint uses a density overlap function to compare model to data. First the EM map is approximated with a Gaussian Mixture Model (done separately). Second, the components of the model are represented with Gaussians (forming the model GMM)
+# _scale_to_target_mass_ ensures the total mass of model and map are identical
+# _slope_: nudge model closer to map when far away
+# _weight_: heuristic, needed because to calibrate the EM restraint with the other terms. 
 
-```python
-gemt.set_weight(100.0)
-```
 and then add it to the output object.  Nothing is being sampled, so it does not need to be added to sample objects.
 ```python
 outputobjects.append(gemt)
