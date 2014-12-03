@@ -75,5 +75,5 @@ The script generates an `output` directory containing the following:
 Analysis of the sampled models is described in [[Stage 4: Analysis|Stage 4: Analysis Part 1]]
 
 ---
-[RNA Poly II Home](rnapolii_home)  
+[RNA Poly II Home](RNA Pol II stalk)  
 [Tutorial Home](home)
