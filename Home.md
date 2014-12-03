@@ -14,7 +14,7 @@ IMP basic functionalities can be considered as a "modeling language", consisting
 
 [[images/integrative.png|width=600px]] 
 
-This [example](rnapolii_home) walks through the four stages of integrative modeling on an example biological complex with atomic resolution structures, chemical crosslinking data and an electron microscopy density map. The example will go through the modeling of the stalk of RNA Polymerase II stalk, consisting of two subunits: Rpb4 and Rpb7.
+This [example](RNA Pol II stalk) walks through the four stages of integrative modeling on an example biological complex with atomic resolution structures, chemical crosslinking data and an electron microscopy density map. The example will go through the modeling of the stalk of RNA Polymerase II stalk, consisting of two subunits: Rpb4 and Rpb7.
 
 
 
