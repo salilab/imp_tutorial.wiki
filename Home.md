@@ -3,7 +3,7 @@
 The Integrative Modeling Platform was created and is maintained by the [lab of Andrej Sali](www.salilab.org).  It is designed as an engine for creating the best fit structural models to explain sparse and noisy data from multiple sources and heterogeneous samples.  It has been successful in determining the structures of macromolecular complexes such as the Nuclear Pore Complex, the Spindle Pole Body, the Proteasome, the eukaryotic Initiation Factor 3, and others.
 
 ## Installation
-To run the tutorial scripts locally, [install IMP](installation). 
+To run the tutorial scripts locally, you will first need to [install IMP and dependencies](installation). 
 
 ### IMP Basics
 IMP basic functionalities can be considered as a "modeling language", consisting of primitives (Particles), restraints, constraints, decorators, samplers, movers, and input/output interfaces. This low level language enables the developer to build his own scripts, biological applications and modeling software.
