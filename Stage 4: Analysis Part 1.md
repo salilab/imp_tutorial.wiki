@@ -32,7 +32,7 @@ feature_list=["ISDCrossLinkMS_Distance_intrarb",
               "ISDCrossLinkMS_Sigma"]
 ```
 
-Now we specify the subunits (or groups or fractions of subunits) for which we want to create density localization maps. `density_names` is a dictionary, where the keys are convenient names like “med17-CTD” and the values are a list of selections. The selection items can either be a domain name like “med17” or a list like (200,300,”med17”) which means residues 200-300 of component med17. This enables the user to combine multiple selections for a single density calculation.
+Now we specify the subunits (or groups or fractions of subunits) for which we want to create density localization maps. `density_names` is a dictionary, where the keys are convenient names like “Rpb1-CTD” and the values are a list of selections. The selection items can either be a domain name like “Rpb1” or a list like (200,300,”Rpb1”) which means residues 200-300 of component Rpb1. This enables the user to combine multiple selections for a single density calculation.
 ```python
 density_names = {"Rpb4":("Rpb4"),
                  "Rpb7":("Rpb7")}
