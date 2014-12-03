@@ -1,5 +1,4 @@
-## RNA Polymerase II Example:
----
+## RNA Polymerase II stalk modeling:
 ### Stage 1 - Gathering of data
 In this stage, we find all available experimental data that we wish to utilize in structural modeling.  In theory, any method that provides information about absolute or relative structural information can be used.  A non-exhaustive list of data types currently supported in IMP is:
 
