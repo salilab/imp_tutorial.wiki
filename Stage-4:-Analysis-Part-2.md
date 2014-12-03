@@ -23,4 +23,5 @@ We can also determine sampling exhaustiveness by dividing the models into multip
 * cluster two subsets of the data
 * combine the cluster results into one folder, rename them as needed
 * call precision_rmsf.py, which will automatically compute cross-precision for the clusters. 
+
 If the sampling is exhaustive, then similar clusters should be obtained from each independent set, and the inter-cluster precision between two equivalent clusters should be very low (that is, there should be a 1:1 correspondence between the two sets of clusters, though the ordering may be different)
