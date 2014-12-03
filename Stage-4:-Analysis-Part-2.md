@@ -22,6 +22,6 @@ We can also determine sampling exhaustiveness by dividing the models into multip
 [AnalysisReplicaExchange0](https://integrativemodeling.org/2.3.1/doc/html/classIMP_1_1pmi_1_1macros_1_1AnalysisReplicaExchange0.html) macro. If you set this keyword to a tuple (values are percentages, e.g. [0,0.5]), it will only analyze that fraction of the data. Some things you can try:
 * cluster two subsets of the data
 * qualitative analysis: look at the localization densities - they should be similar for the two subsets
-* quantitative analysis: combine the cluster results into one folder (rename as needed) and call precision_rmsf.py, which will automatically compute cross-precision for the clusters. 
+* quantitative analysis: combine the cluster results into one folder (rename as needed) and call `precision_rmsf.py`, which will automatically compute cross-precision for the clusters. 
 
 If the sampling is exhaustive, then similar clusters should be obtained from each independent set, and the inter-cluster precision between two equivalent clusters should be very low (that is, there should be a 1:1 correspondence between the two sets of clusters, though the ordering may be different)
