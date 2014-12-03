@@ -18,6 +18,7 @@ The first three modeling stages are all contained within one script, `modeling.p
 python modeling.py
 ```
 Click the links below to see a breakdown of all the modeling steps.
+
 [[Stage 1: Data Gathering]]: Collect biophysical data that can be used as structural restraints and constraints
 
 [[Stage 2: Representation]]: Define representations for the RNA Poly II structural model and define each data point as a scoring function.
