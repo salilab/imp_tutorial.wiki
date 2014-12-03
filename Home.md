@@ -1,6 +1,6 @@
 # Welcome to the IMP Tutorial!
 
-The Integrative Modeling Platform was created and is maintained by the [lab of Andrej Sali](www.salilab.org).  It is designed as an engine for creating the best fit structural models to explain sparse and noisy data from multiple sources and heterogeneous samples.  It has been successful in determining the structures of macromolecular complexes such as the Nuclear Pore Complex, the Spindle Pole Body, the Proteasome, the eukaryotic Initiation Factor 3, and others.
+The Integrative Modeling Platform was created and is maintained by the [lab of Andrej Sali](http://www.salilab.org).  It is designed as an engine for creating the best fit structural models to explain sparse and noisy data from multiple sources and heterogeneous samples.  It has been successful in determining the structures of macromolecular complexes such as the Nuclear Pore Complex, the Spindle Pole Body, the Proteasome, the eukaryotic Initiation Factor 3, and others.
 
 ## Installation
 To run the tutorial scripts locally, you will first need to [install IMP and dependencies](installation). 
