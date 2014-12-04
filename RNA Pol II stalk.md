@@ -16,6 +16,17 @@ This example will use data from chemical cross linking, EM and x-ray crystallogr
 [[images/integrative.png|width=600px]] 
 
 Structural modeling using IMP is divided into [four stages](https://salilab.org/imp/2.3.1/doc/html/introduction.html).  
+## The four stages of Integrative Modeling
+
+Click the links below to see a breakdown of all the modeling steps.
+
+[[Stage 1: Data Gathering]]: Collect biophysical data that can be used as structural restraints and constraints
+
+[[Stage 2: Representation]]: Define representations for the RNA Poly II structural model and define each data point as a scoring function.
+
+[[Stage 3: Sampling]]: Run a sampling protocol to find good scoring conformations.  
+
+[[Stage 4: Analysis|Stage 4: Analysis Part 1]]: Analysis of the good scoring conformations.  Clustering; uncertainty; precision; etc...
 
 ## Running the script
 
@@ -30,13 +41,3 @@ It will take a very long time to complete the sampling; to get an idea of what's
 ```bash
 python modeling.py --test
 ```
-
-Click the links below to see a breakdown of all the modeling steps.
-
-[[Stage 1: Data Gathering]]: Collect biophysical data that can be used as structural restraints and constraints
-
-[[Stage 2: Representation]]: Define representations for the RNA Poly II structural model and define each data point as a scoring function.
-
-[[Stage 3: Sampling]]: Run a sampling protocol to find good scoring conformations.  
-
-[[Stage 4: Analysis|Stage 4: Analysis Part 1]]: Analysis of the good scoring conformations.  Clustering; uncertainty; precision; etc...
