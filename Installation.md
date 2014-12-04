@@ -1,7 +1,7 @@
 ## Installing IMP
 The tutorial requires IMP, which can be installed on Linux, Mac and Windows. 
 
-## IMP Dependencies
+### IMP Dependencies
 
 * [numpy and scipy](http://www.scipy.org/scipylib/download.html) 
 * [scikit-learn](http://scikit-learn.org/stable/install.html)
