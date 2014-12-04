@@ -50,18 +50,6 @@ mc1.execute_macro()
 ```
 ---
 
-If you want to run this script yourself, simply change into the `rnapolii/modeling` directory and then run the script with Python:
-
-```
-python modeling.py
-```
-
-It will take a very long time to complete the sampling; to get an idea of what's going on you can run it with only 50 output frames by adding the `--test` option:
-
-```
-python modeling.py --test
-```
-
 ### Sampling Output
 
 The script generates an `output` directory containing the following:
