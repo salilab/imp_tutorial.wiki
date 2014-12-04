@@ -17,9 +17,16 @@ This example will use data from chemical cross linking, EM and x-ray crystallogr
 
 Structural modeling using IMP is divided into [four stages](https://salilab.org/imp/2.3.1/doc/html/introduction.html).  
 
-The first three modeling stages are all contained within one script, `modeling.py`, located in the `modeling` folder. You can get started by simply running this script after IMP is installed:
+The first three modeling stages are all contained within one script, `modeling.py`. You can get started by simply changing into the `rnapolii/modeling` directory and then running the script with Python:
+
 ```bash
 python modeling.py
+```
+
+It will take a very long time to complete the sampling; to get an idea of what's going on you can run it with only 50 output frames by adding the `--test` option:
+
+```bash
+python modeling.py --test
 ```
 
 Click the links below to see a breakdown of all the modeling steps.
