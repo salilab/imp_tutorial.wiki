@@ -74,12 +74,28 @@ The statfile can be analyzed using two utilities `process_output.py`, which pars
 
 `process_output.py` usage:
 ```bash
-IMP_HOME/modules/pmi/pyext/process_output.py [options]
+IMP_HOME/modules/pmi/pyext/process_output.py [-h] [-f FILENAME] [-s FIELDS [FIELDS ...]]
+                                             [-t SINGLE_COLUMN_FIELD] [-p] [--head]
+                                             [-n PRINT_RAW_NUMBER] [--soft]
+                                             [--search_field SEARCH_FIELD]
+                                             [--search_value SEARCH_VALUE] [--nframe]
 ```
 
 `plot_stat.sh` usage: 
 ```bash
-IMP_HOME/modules/pmi/pyext/plot_stat.sh [options]
+IMP_HOME/modules/pmi/pyext/plot_stat.sh -i STATFILE -y YCOLUMN [-x XCOLUMN] [-m POINTS] [-plot] [-o OUTPUTFILE] [-b BEGIN]
+#
+# -i | input stat file name 
+# -y | column number with Y data values OR column header string 
+# -x | column number with X data values OR column header string 
+# -m | method of plotting. POINTS, LINES or LINESPOINTS 
+# -s | suppress showing plot 
+# -o | saves plot to png file with column header names 
+# -b | begin at this frame number 
+# -g | saves gnuplot file 
+# -h | prints this help text to screen 
+
+
 ```
 ---
 
