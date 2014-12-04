@@ -58,7 +58,9 @@ The script generates an `output` directory containing the following:
 * Statistics from the sampling, contained in a "statfile", `stat.*.out`.  This file contains information on each restraint, MC acceptance criteria and other things at each step. 
 
 **Gathering Data from statfile**  
-The statfile can be analyzed using two utilities `process_output.py`, which parses the statfile and returns columns of interest; and `plot_stat.sh`, which plots one or two columns of data (requires [gnuplot](http://www.gnuplot.info/download.html)) 
+Data from the stat file can be parsed and analyzed using two utilities: 
+* `process_output.py` - parses the statfile and returns columns of interest
+* `plot_stat.sh` - plots one or two columns of data (requires [gnuplot](http://www.gnuplot.info/download.html)) 
 
 `process_output.py` usage:
 ```bash
@@ -82,9 +84,8 @@ IMP_HOME/modules/pmi/pyext/plot_stat.sh -i STATFILE -y YCOLUMN [-x XCOLUMN] [-m 
 # -b | begin at this frame number 
 # -g | saves gnuplot file 
 # -h | prints this help text to screen 
-
-
 ```
+
 ---
 
 Analysis of the sampled models is described in [[Stage 4: Analysis|Stage 4: Analysis Part 1]]
