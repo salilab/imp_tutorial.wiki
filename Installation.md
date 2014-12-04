@@ -1,5 +1,3 @@
-# Installation
-
 ## Installing IMP
 The tutorial requires IMP, which can be installed on Linux, Mac and Windows. 
 
