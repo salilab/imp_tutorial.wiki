@@ -1,6 +1,8 @@
 ## Integrative Structure Modeling of RNA Polymerase II stalk - an IMP Example
 
-This example utilizes chemical cross-linking coupled with mass spectrometry, negative-stain electron microscopy (EM), and x-ray crystallography data to determine the localization of two subunits of RNA Polymerase II. We will try to reconstruct the stalk of the complex, comprising of subunits Rpb4 and Rpb7, hypothesizing that we know already the structure of the remaining 10-subunit complex. The example can be easily generalized to any other set of subunits. To work through the example on your own system, first [download IMP and its dependencies](installation) and then download the input files, either by [cloning the github repository](https://github.com/salilab/imp_tutorial/) or by [downloading the zip file](https://github.com/salilab/imp_tutorial/archive/master.zip).
+This example utilizes chemical cross-linking coupled with mass spectrometry, negative-stain electron microscopy (EM), and x-ray crystallography data to determine the localization of two subunits of RNA Polymerase II. We will try to reconstruct the stalk of the complex, comprising of subunits Rpb4 and Rpb7, hypothesizing that we know already the structure of the remaining 10-subunit complex. The example can be easily generalized to any other set of subunits. To work through the example on your own system, first [download IMP and its dependencies](installation) and then download the input files, either by [cloning the github repository](https://github.com/salilab/imp_tutorial/) or by [downloading the zip file](https://github.com/salilab/imp_tutorial/archive/master.zip).  
+
+The rnapolii example contains three directories: `analysis`, `data` and `modeling`.
 
 ## Background of RNA Polymerase II
 
@@ -9,14 +11,17 @@ This example utilizes chemical cross-linking coupled with mass spectrometry, neg
 
 ## Integrative Modeling RNA Polymerase II stalk using IMP
 
-Structural modeling using IMP is divided into four stages.  A complete discussion of these is given on the [integrative modeling page](integrative_modeling).  This example will use data from chemical cross linking, EM and x-ray crystallography to localize two subunits of RNA Polymerase II (Rpb4, Rpb7) to a static core of ten subunits.
+This example will use data from chemical cross linking, EM and x-ray crystallography to localize the two subunits of the RNA Polymerase II stalk (Rpb4, Rpb7) to a static core of the remaining ten subunits.  
 
 [[images/integrative.png|width=600px]] 
 
-The first three modeling stages are all contained within one script, `modeling.py`. You can get started by simply running this script after IMP is installed:
+Structural modeling using IMP is divided into [four stages](https://salilab.org/imp/2.3.1/doc/html/introduction.html).  
+
+The first three modeling stages are all contained within one script, `modeling.py`, located in the `modeling` folder. You can get started by simply running this script after IMP is installed:
 ```bash
 python modeling.py
 ```
+
 Click the links below to see a breakdown of all the modeling steps.
 
 [[Stage 1: Data Gathering]]: Collect biophysical data that can be used as structural restraints and constraints
