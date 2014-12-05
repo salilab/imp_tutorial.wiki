@@ -1,5 +1,5 @@
 ## Post-clustering analysis
-In this stage we perform post-clustering analysis.  Here, we will calculate:
+In this stage we perform post-clustering analysis.  Here, we will perform calculations for:
 
 * **Cluster Precision**: Determining the within-group precision and between-group similarity via RMSF
 * **Cluster Accuracy**: Fit of the calculated clusters to the true (known) solution
@@ -80,6 +80,39 @@ To run, use
 ```
 python accuracy.py
 ```
+
+First, identify the reference structure and list of `.rmf` structures to use in calculation
+```python
+# common settings
+reference_rmf = "../data/native.rmf3"
+test_mode = False                             # run on every 10 rmf files
+rmfs = glob.glob('kmeans_*_1/cluster.0/*.rmf3') # list of the RMFS to calculate on
+```
+
+The components that will be compared to reference must be explicitly enumerated in `selections`
+```python
+selections = {"Rpb4":["Rpb4"],
+              "Rpb7":["Rpb7"],
+              "Rpb4_Rpb7":["Rpb4","Rpb7"]}
+```
+
+Initialize an IMP `Model` and `Precision` class object and add the `selections`.  Then add the list of `.rmf` structures 
+```python
+# setup Precision calculator
+model=IMP.Model()
+frames=[0]*len(rmfs)
+pr=IMP.pmi.analysis.Precision(model,selection_dictionary=selections)
+pr.set_precision_style('pairwise_rmsd')
+pr.add_structures(zip(rmfs,frames),"ALL")
+```
+
+Average to the reference structure in angstroms for each component in `selections` is then calculated and outputted to the screen.
+```python
+# calculate average distance to the reference file
+pr.set_reference_structure(reference_rmf,0)
+print pr.get_average_distance_wrt_reference_structure("ALL")
+```
+
 
 ### Sampling Exhaustiveness
 We can also determine sampling exhaustiveness by dividing the models into multiple sets, performing clustering on each set separately, and comparing the clusters. This step is left as an exercise to the reader. To aide with splitting the data, we have added the optional keyword `first_and_last_frames` in the `clustering()` function of the 
