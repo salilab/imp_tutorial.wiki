@@ -1,7 +1,7 @@
 ## Post-clustering analysis
 In this stage we perform post-clustering analysis.  Here, we will perform calculations for:
 
-* **Cluster Precision**: Determining the within-group precision and between-group similarity via RMSF
+* **Cluster Precision**: Determining the within-group precision and between-group similarity via RMSD
 * **Cluster Accuracy**: Fit of the calculated clusters to the true (known) solution
 * **Sampling Exhaustiveness**: Qualitative and quantitative measurement of sampling completeness
 
