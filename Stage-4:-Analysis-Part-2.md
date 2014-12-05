@@ -72,6 +72,7 @@ for d in cluster_dirs:
     pr.get_rmsf(structure_set_name=d,outdir=d)
 ```
 
+![residue root mean square fluctuations calculated on a cluster of structures](images/rmsf.Rpb7.png)
 
 ### Accuracy evaluation (accuracy.py)
 We have provided a script to evaluate the accuracy of a model against a native configuration. When run, it will enumerate the structures in the first cluster and print the average and minimum distance between those structures and a given reference model. This is useful for benchmarking (but obviously is of no use when we don't know the 'real' structure).
