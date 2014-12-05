@@ -89,7 +89,7 @@ The second plot is a dendrogram, basically showing the distance matrix in a hier
 
 ![Distance matrix and dendrogram](images/dist_matrix.png)
 
-Next can examine the localization densities of a cluster. These can give a qualitative idea of the precision of a cluster. Below we show results from cluster.1 in the provided results: the native structure without Rpb4/7 (in blue), the target density map (in mesh), and the localization densities (Rpn4 in cyan, Rpn7 in purple). The localizations are quite narrow and close to the native solution:
+Next can examine the localization densities of a cluster. These can give a qualitative idea of the precision of a cluster. Below we show results from cluster.1 in the provided results: the native structure without Rpb4/7 (in blue), the target density map (in mesh), and the localization densities (Rpb4 in cyan, Rpb7 in purple). The localizations are quite narrow and close to the native solution:
 
 ![Localization densities](images/localization.png)
 
