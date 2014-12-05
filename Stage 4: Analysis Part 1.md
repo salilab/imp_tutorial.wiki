@@ -78,6 +78,11 @@ First we can look through the cluster results directory to see the output (see e
 
 ![clustering files](images/cluster_files.png)
 
+Here is an example modeling result (from the provided files, cluster.1/4.rmf3, the cluster center):
+
+![Example result](images/result.png)
+
+
 Next we can examine the plots outputted by the clustering script. The plots are output to a single file (`dist_matrix.pdf`) in the clustering directory. The first plot is the distance matrix of the models after being grouped into clusters. The matrix should show the requested number of clusters with much lower within-cluster than between-cluster distance. If this is not the case, then perhaps too many clusters were chosen.
 
 The second plot is a dendrogram, basically showing the distance matrix in a hierarchical way. Each vertical line from the bottom is a model, and the horizontal lines show the RMSD agreement between models. Sometimes the dendrogram can indicate a natural number of clusters, which can help determine the correct number to use. Here is the result from using 2 clusters on the example results:
