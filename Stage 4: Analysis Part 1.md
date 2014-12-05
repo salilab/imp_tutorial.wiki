@@ -34,8 +34,8 @@ feature_list=["ISDCrossLinkMS_Distance_intrarb",
 
 Now we specify the subunits (or groups or fractions of subunits) for which we want to create density localization maps. `density_names` is a dictionary, where the keys are convenient names like “Rpb1-CTD” and the values are a list of selections. The selection items can either be a domain name like “Rpb1” or a list like (200,300,”Rpb1”) which means residues 200-300 of component Rpb1. This enables the user to combine multiple selections for a single density calculation.
 ```python
-density_names = {"Rpb4":("Rpb4"),
-                 "Rpb7":("Rpb7")}
+density_names = {"Rpb4":["Rpb4"],
+                 "Rpb7":["Rpb7"]}
 ```
 
 Next, we specify the components used in calculating the RMSD between models. All selections here are used together for a single RMSD calculation between two models. The format is the same as `density_names`. One use case is when only a subset of the system is actually being sampled (with the rest kept static). Note that unless you provide something to `align_names` (see below), no alignment is done before calculating RMSD.
