@@ -82,6 +82,7 @@ Next we can examine the plots outputted by the clustering script. The plots are 
 
 The second plot is a dendrogram, basically showing the distance matrix in a hierarchical way. Each vertical line from the bottom is a model, and the horizontal lines show the RMSD agreement between models. Sometimes the dendrogram can indicate a natural number of clusters, which can help determine the correct number to use.
 
+![Distance matrix and dendrogram](images/dist_matrix.png)
 
 Next can examine the localization densities along with the original input file to get an idea of what this cluster looks like...a good test is to see how small the localization is... you can also compare this between clusters...
 
