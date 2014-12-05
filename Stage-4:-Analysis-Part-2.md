@@ -1,13 +1,77 @@
 ## Post-clustering analysis
-In this stage we perform post-clustering analysis, determining the within-group precision and between-group similarity. These metrics can provide evidence of the accuracy of the clustering - meaning, to what degree the clusters truly represent the most likely set of configurations given the limited information used in the scoring functions.
+In this stage we perform post-clustering analysis.  Here, we will calculate:
 
-### Determining cluster precision (precision_rmsf.py)
+* **Cluster Precision**: Determining the within-group precision and between-group similarity via RMSF
+* **Cluster Accuracy**: Fit of the calculated clusters to the true (known) solution
+* **Sampling Exhaustiveness**: Qualitative and quantitative measurement of sampling completeness
 
-The `precision_rmsf.py` script can be used to determine the within- and between-cluster RMSD (i.e., precision). To run, use
+### Cluster Precision (precision_rmsf.py)
+
+The `precision_rmsf.py` script can be used to determine the within- and between-cluster RMSD (i.e., precision). To run, use:
 ```
 python precision_rmsf.py
 ```
 It will generate `precision.*.*.out` files in the `kmeans*` subdirectory containing precision information in text format, while in each cluster directory it generates `.pdf` files showing the within-cluster residue mean square fluctuation. In a similar way to earlier scripts, subsets of the structure can be selected for the calculation - in this case, we select the Rpb4 and Rpb7 subunits.
+
+```python
+# choose components for the precision calculation
+# key is the named precision item
+# value is a list of selection tuples [either "domain_name" or (start,stop,"domain_name") ]
+selections={"Rpb4":["Rpb4"],
+            "Rpb7":["Rpb7"],
+            "Rpb4_Rpb7":["Rpb4","Rpb7"]}
+```
+
+The script then sets up a model and `Precision` object for the given `selections` at the desired resolution for computation of the precision (`resolution=1` specifies at the residue level).
+```python
+# setup Precision calculator
+model = IMP.Model()
+pr = IMP.pmi.analysis.Precision(model,resolution=1,selection_dictionary=selections)
+pr.set_precision_style('pairwise_rmsd')
+```
+
+Next, lists of structures are created that will be passed to the `Precision` object. `rmf_list` references the specific `.rmf` file, which with those `frame_list` is used to reference a particular frame in that `.rmf` to use (in this case, the only frame in the rmf, 0).
+```python
+# gather the RMF filenames for each cluster
+rmf_list=[]
+frame_list=[]
+cluster_dirs=glob.glob(root_cluster_directory+'/cluster.*/')
+if test_mode:
+  # runs on the first 10 structures to test if it runs smoothly
+  for d in cluster_dirs:
+      rmf_list.append(glob.glob(d+'/*.rmf3')[0::10])
+      frame_list.append([0]*len(rmf_list[-1]))
+else:
+  for d in cluster_dirs:
+      rmf_list.append(glob.glob(d+'/*.rmf3'))
+      frame_list.append([0]*len(rmf_list[-1]))
+```
+
+The list of frames and rmfs are added to the precision object
+```python
+# add them to the Precision object
+for rmfs,frames,cdir in zip(rmf_list,frame_list,cluster_dirs):
+    pr.add_structures(zip(rmfs,frames),cdir)
+```
+
+Self-precision and inter-cluster precision is then calculated, using the `rmf_list` and the output is placed in `root_cluster_directory+"/precision."+str(clus1)+"."+str(clus2)+".out"`
+```python
+# calculate intra-cluster and inter-cluster precision
+print "calculating precision"
+for clus1,clus2 in combinations_with_replacement(range(len(rmf_list)),2):
+    pr.get_precision(cluster_dirs[clus1],
+                     cluster_dirs[clus2],
+                     root_cluster_directory+"/precision."+str(clus1)+"."+str(clus2)+".out")
+```
+
+Finally, the RMSFs for each residue in the analyzed components are calculated and stored in `root_cluster_directory/rmsf.COMPONENT_NAME.dat`
+```python
+# compute residue mean-square fluctuation (RMSF)
+print "calculating RMSF"
+for d in cluster_dirs:
+    pr.get_rmsf(structure_set_name=d,outdir=d)
+```
+
 
 ### Accuracy evaluation (accuracy.py)
 We have provided a script to evaluate the accuracy of a model against a native configuration. When run, it will enumerate the structures in the first cluster and print the average and minimum distance between those structures and a given reference model. This is useful for benchmarking (but obviously is of no use when we don't know the 'real' structure).
@@ -17,7 +81,7 @@ To run, use
 python accuracy.py
 ```
 
-### Determining sampling exhaustiveness
+### Sampling Exhaustiveness
 We can also determine sampling exhaustiveness by dividing the models into multiple sets, performing clustering on each set separately, and comparing the clusters. This step is left as an exercise to the reader. To aide with splitting the data, we have added the optional keyword `first_and_last_frames` in the `clustering()` function of the 
 [AnalysisReplicaExchange0](https://integrativemodeling.org/2.3.1/doc/html/classIMP_1_1pmi_1_1macros_1_1AnalysisReplicaExchange0.html) macro. If you set this keyword to a tuple (values are percentages, e.g. [0,0.5]), it will only analyze that fraction of the data. Some things you can try:
 * cluster two subsets of the data
