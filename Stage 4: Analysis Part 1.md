@@ -80,12 +80,12 @@ First we can look through the cluster results directory to see the output (see e
 
 Next we can examine the plots outputted by the clustering script. The plots are output to a single file (`dist_matrix.pdf`) in the clustering directory. The first plot is the distance matrix of the models after being grouped into clusters. The matrix should show the requested number of clusters with much lower within-cluster than between-cluster distance. If this is not the case, then perhaps too many clusters were chosen.
 
-The second plot is a dendrogram, basically showing the distance matrix in a hierarchical way. Each vertical line from the bottom is a model, and the horizontal lines show the RMSD agreement between models. Sometimes the dendrogram can indicate a natural number of clusters, which can help determine the correct number to use.
+The second plot is a dendrogram, basically showing the distance matrix in a hierarchical way. Each vertical line from the bottom is a model, and the horizontal lines show the RMSD agreement between models. Sometimes the dendrogram can indicate a natural number of clusters, which can help determine the correct number to use. Here is the result from using 2 clusters on the example results:
 
 ![Distance matrix and dendrogram](images/dist_matrix.png)
 
-Next can examine the localization densities along with the original input file to get an idea of what this cluster looks like...a good test is to see how small the localization is... you can also compare this between clusters...
+Next can examine the localization densities of a cluster. These can give a qualitative idea of the precision of a cluster. Below we show results from cluster.1 in the provided results: the native structure without Rpb4/7 (in blue), the target density map (in mesh), and the localization densities (Rpn4 in cyan, Rpn7 in purple). The localizations are quite narrow and close to the native solution:
 
-<< insert chimera screen shots (maybe one from each cluster?>>
+![Localization densities](images/localization.png)
 
 For quantitative analysis of the clustering results we need to call another script (see [[Part 2|Stage 4: Analysis Part 2]]).
