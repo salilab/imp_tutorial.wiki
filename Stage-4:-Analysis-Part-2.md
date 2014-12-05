@@ -113,6 +113,16 @@ pr.set_reference_structure(reference_rmf,0)
 print pr.get_average_distance_wrt_reference_structure("ALL")
 ```
 
+The output of this analysis will be printed in the terminal. For instance,
+you will get something like:
+```
+Rpb4 average distance 20.7402052384 minimum distance 11.9324734377
+All average distance 5.05387877292 minimum distance 3.4664144466
+Rpb7 average distance 10.5032807663 minimum distance 5.06599370365
+Rpb4_Rpb7 average distance 16.0757238511 minimum distance 9.63785403195
+```
+
+The average distance, is the average RMSD of each model in the cluster with respect to the reference structure. The program prints values for all selections (`Rpb4`, `Rpb7` and `Rpb4_Rpb7`) and automatically for all the complex (`All`)
 
 ### Sampling Exhaustiveness
 We can also determine sampling exhaustiveness by dividing the models into multiple sets, performing clustering on each set separately, and comparing the clusters. This step is left as an exercise to the reader. To aide with splitting the data, we have added the optional keyword `first_and_last_frames` in the `clustering()` function of the 
