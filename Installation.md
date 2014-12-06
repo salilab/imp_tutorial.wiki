@@ -1,6 +1,10 @@
 ## Installing IMP
 The tutorial requires IMP, which can be installed on Linux, Mac and Windows. 
 
+### Download the tutorial
+
+[a zipped directory of the tutorial](https://github.com/salilab/imp_tutorial/archive/master.zip)
+
 ### IMP Dependencies
 
 * [numpy and scipy](http://www.scipy.org/scipylib/download.html) 
@@ -17,5 +21,4 @@ The new user should use the latest stable version.  The following link contains 
 ========================
 
 [back to IMP tutorial](home)
-
 
