@@ -3,7 +3,7 @@ In the analysis stage we cluster (group by similarity) the sampled models to det
 
 ### Precomputed results
 
-A long run was precomputed and analyzed. You can download from our website: [precalculated results](ftp://salilab.org/tutorials/imp/rnapolii/results.tar.gz) and the corresponding [analysis](ftp://salilab.org/tutorials/imp/rnapolii/analysis.tar.gz).
+A long modeling run was precomputed and analyzed. You can download from our website: [precalculated results](ftp://salilab.org/tutorials/imp/rnapolii/results.tar.gz) and the corresponding [analysis](ftp://salilab.org/tutorials/imp/rnapolii/analysis.tar.gz).
 
 ### Clustering top models (clustering.py)
 The `clustering.py` script, found in the `rnapolii/analysis` directory, calls the `AnalysisReplicaExchange0` macro, which finds top-scoring models, extracts coordinates, runs k-means clustering, and does basic cluster analysis including creating localization densities for each subunit. The script generates a directory containing as many subdirectories as the number of clusters queried. Each subdirectory contains an RMF and a PDB for each structure extracted, a stat file, and the localization densities.
