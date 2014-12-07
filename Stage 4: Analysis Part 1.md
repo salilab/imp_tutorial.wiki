@@ -1,6 +1,10 @@
 ### Introduction
 In the analysis stage we cluster (group by similarity) the sampled models to determine high-probability configurations. Comparing clusters may indicate that there are multiple acceptable configurations given the data. 
 
+### Precomputed results
+
+
+
 ### Clustering top models (clustering.py)
 The `clustering.py` script, found in the `rnapolii/analysis` directory, calls the `AnalysisReplicaExchange0` macro, which finds top-scoring models, extracts coordinates, runs k-means clustering, and does basic cluster analysis including creating localization densities for each subunit. The script generates a directory containing as many subdirectories as the number of clusters queried. Each subdirectory contains an RMF and a PDB for each structure extracted, a stat file, and the localization densities.
 
