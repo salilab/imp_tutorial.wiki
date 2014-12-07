@@ -3,7 +3,7 @@ In the analysis stage we cluster (group by similarity) the sampled models to det
 
 ### Precomputed results
 
-
+A long run was precomputed and analyzed. You can download from our website: [precalculated results](ftp://salilab.org/tutorials/imp/rnapolii/results.tar.gz) [analysis](ftp://salilab.org/tutorials/imp/rnapolii/analysis.tar.gz).
 
 ### Clustering top models (clustering.py)
 The `clustering.py` script, found in the `rnapolii/analysis` directory, calls the `AnalysisReplicaExchange0` macro, which finds top-scoring models, extracts coordinates, runs k-means clustering, and does basic cluster analysis including creating localization densities for each subunit. The script generates a directory containing as many subdirectories as the number of clusters queried. Each subdirectory contains an RMF and a PDB for each structure extracted, a stat file, and the localization densities.
@@ -76,7 +76,7 @@ Run the clustering script by changing into the `rnapolii/analysis` directory and
 python clustering.py
 ```
 
-If you ran `modeling.py` with the `--test` option, it is a good idea to give the `--test` option to `clustering.py` as well (this increases the prefilter value; none of the 50 test models generated may be good enough to satisfy the default prefilter value). With such minimal sampling, the quality of the results is unlikely to be high; you can download [some precalculated results](ftp://salilab.org/tutorials/imp/rnapolii/results.tar.gz) and the [resulting clusters](ftp://salilab.org/tutorials/imp/rnapolii/analysis.tar.gz) from our website in this case.
+If you ran `modeling.py` with the `--test` option, it is a good idea to give the `--test` option to `clustering.py` as well (this increases the prefilter value; none of the 50 test models generated may be good enough to satisfy the default prefilter value). With such minimal sampling, the quality of the results is unlikely to be high; you can download [the precalculated results](ftp://salilab.org/tutorials/imp/rnapolii/results.tar.gz) and the [resulting clusters](ftp://salilab.org/tutorials/imp/rnapolii/analysis.tar.gz) from our website.
 
 First we can look through the cluster results directory to see the output (see example below). The clustering directory contains the distance matrix plot (described below) and a folder for each cluster. Within the cluster folder are PDB and RMF files containing members of each cluster, localization densities for requested components (the `.mrc` files), and a stat file output (with one entry for each cluster member). All RMF, PDB, and MRC files should be viewable in Chimera. 
 
