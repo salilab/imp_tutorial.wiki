@@ -1,6 +1,6 @@
 ## Installing IMP and the tutorial
 The tutorial requires IMP, which can be installed on Linux, Mac and Windows. 
-Follow the there steps below:
+Follow the steps below:
 
 ### 1) install IMP Dependencies
 
