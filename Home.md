@@ -1,3 +1,3 @@
 ## Running instructions
 
-See [the IMP tutorial](http://integrativemodeling.org/nightly/doc/tutorial/) for instructions on running this example.
+See [the IMP tutorial](http://www.integrativemodeling.org/nightly/doc/manual/rnapolii_stalk.html) for instructions on running this example.
