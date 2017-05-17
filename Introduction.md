@@ -62,7 +62,10 @@ e conserved from yeast to humans, and form a stalk-like protrusion extending fro
 This example will use data from chemical cross linking, EM and x-ray crystallography to localize the two subunits of the RNA Polymerase II stalk (Rpb4, Rpb7)
  to a static core of the remaining ten subunits.  
 
-<img src="rnapolii_integrative.png" width="600px" />
+
+
+
+<img src="doc/rnapolii_integrative.png" width="600px" />
 
 \section rnapolii_stages The four stages of Integrative Modeling
 
