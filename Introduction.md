@@ -63,7 +63,7 @@ This example will use data from chemical cross linking, EM and x-ray crystallogr
  to a static core of the remaining ten subunits.  
 
 
-[[https://github.com/salilab/imp_tutorial/develop/doc/rnapolii_integrative.png|alt=octocat]]
+[[https://github.com/salilab/imp_tutorial/tree/develop/doc/images/rnapolii_integrative.png|alt=octocat]]
 
 \section rnapolii_stages The four stages of Integrative Modeling
 
